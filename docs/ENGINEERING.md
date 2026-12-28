@@ -1,8 +1,8 @@
-[ArguLab](../README.md) / Engineering · [Studio guide](STUDIO.md) · [Test evidence](releases/4.0.0.md)
+[ArguLab](../README.md) / Engineering · [Studio guide](STUDIO.md) · [Test evidence](releases/4.0.1.md)
 
 # How ArguLab runs a practice session
 
-**Release: v4.0.0**
+**Release: v4.0.1**
 
 A session has three jobs. The browser collects the user's response, an AI provider generates feedback, and the application saves enough state to resume the conversation. Studio changes where those jobs run.
 
@@ -10,22 +10,26 @@ A session has three jobs. The browser collects the user's response, an AI provid
 
 ![Studio routes signed account requests and token-authorized model requests through a Cloudflare Worker to the Galaxy A51.](assets/request-paths.svg)
 
-| Layer | Original ArguLab · v3.0.3 | Studio · v4.0.0 |
+| Layer | Original ArguLab · v3.0.3 | Studio · v4.0.1 |
 | --- | --- | --- |
 | Web app | Netlify · React 19, TypeScript, Vite, TanStack Router | Separate Netlify site for invited members |
 | API | Fastify on Render | Cloudflare Worker, private tunnel, Fastify on Android through Termux |
 | Authentication | Better Auth, guest practice or account | Invited registration and authenticated AI practice |
 | Full history | Neon PostgreSQL | PostgreSQL on the Galaxy A51 via a local socket |
 | AI | Groq text generation and transcription | Same provider, with pilot-specific quotas |
-| If the API is unavailable | Browser-local drafts and pending work | No secondary API in this version |
+| If the API is unavailable | Browser-local drafts and pending work | Encrypted standby for the latest session and new saves |
 
 The frontend, backend and shared TypeScript contracts have distinct responsibilities. The browser requests a practice token through the account route. Streaming uses that short-lived token on a separate route. Server-side handlers enforce quotas, validate inputs and check record ownership.
 
-## A phone as the primary server
+## One writer during recovery
 
-The phone opens an outbound tunnel through Cloudflare to reach the gateway without publishing a database or management port. A service watcher checks the local processes. If the tunnel is unavailable, the API cannot confirm a new save even if the browser can load the application.
+![Studio keeps the backup in charge of saves until the phone verifies recovery.](assets/fallback.svg)
 
-[Follow a turn from browser to database](STUDIO.md)
+A SQLite-backed Durable Object coordinates fallback. While the phone is healthy, its PostgreSQL database stores every session and the standby holds a reduced encrypted copy. A browser can keep its draft and retry its last unconfirmed complete turn. Neither a timer tick nor a partial model stream creates a checkpoint.
+
+When the phone disconnects, the standby holds each changed session until the phone confirms it. A background alarm drives recovery independently of the browser. The standby accepts new writes during that process. It checks receipts, preserves conflicting newer work and observes history resets before it hands control back. An interrupted AI request that may already have reached the provider is never automatically resubmitted to the backup.
+
+[Inspect the outage drill](STUDIO.md#the-outage-drill) · [See what the encrypted copy contains](PRIVACY_AND_ACCESSIBILITY.md)
 
 ## Personalized training engine
 
@@ -51,6 +55,7 @@ The [AI guide](ai/README.md) covers role simulation, resource limits and retry b
 | [v3.0.2](releases/3.0.2.md) | 58 application, 21 browser and 4 release tests |
 | [v3.0.3](releases/3.0.3.md) | 90 application, 35 browser and 4 release tests |
 | [v4.0.0](releases/4.0.0.md) | 90 application and 6 gateway tests, plus phone service and invited-account checks |
+| [v4.0.1](releases/4.0.1.md) | 92 application, 40 browser, 4 release and 13 gateway and recovery tests, plus a controlled tunnel interruption |
 
 The counts belong to different runs. They document functional checks and say nothing about maximum user capacity. A full Android restart remains a separate test.
 

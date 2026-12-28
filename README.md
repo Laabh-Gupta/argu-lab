@@ -1,4 +1,4 @@
-![ArguLab, a place to think out loud. Nine practice modes and fifteen review dimensions. Studio v4.0.0.](docs/assets/cover.svg)
+![ArguLab, a place to think out loud. Nine practice modes and fifteen review dimensions. Studio v4.0.1.](docs/assets/cover.svg)
 
 <p align="center">
   <a href="https://argulab.netlify.app/dashboard"><strong>Try ArguLab ↗</strong></a> &nbsp; · &nbsp;
@@ -9,30 +9,33 @@
 
 # ArguLab
 
-**Release: v4.0.0** · [Studio release notes](docs/releases/4.0.0.md)
+**Release: v4.0.1** · [Studio release notes](docs/releases/4.0.1.md)
 
 Practice a difficult conversation before you have to have it. Defend a position, face a follow-up question or explain a decision to a simulated audience. Then review which claims needed evidence and try the same scenario again.
 
 **Try one topic three ways.** Should a city make public transport free? Defend the idea in Debate Arena, negotiate a budget with a stakeholder, then explain the final decision at a town hall. [Explore all nine practice modes →](FEATURES.md)
 
-## Can a phone host a practice platform?
+## What happens when the server loses Wi-Fi?
 
-**ArguLab Studio** runs its web API and PostgreSQL database on a Samsung Galaxy A51. The phone opens its own private tunnel. The development laptop can stay off. Groq handles model inference and transcription.
+In **ArguLab Studio**, a Samsung Galaxy A51 runs the API and keeps the full practice history. If the connection drops, a Cloudflare backup can keep the latest conversation available. It accepts new saves until the phone has confirmed the changes.
 
-![The Studio phone runs Fastify, PostgreSQL and a private tunnel in Termux on Android.](docs/assets/studio.svg)
+![Studio saves to the phone, switches to backup after two failed checks, then returns after two successful checks and verified recovery.](docs/assets/fallback.svg)
 
-The distinction between loading the page and saving a conversation matters. Netlify can still serve the interface while the phone is unreachable. In this version, saving a turn needs a working connection to the A51. [Follow a save from the browser to the phone →](docs/STUDIO.md)
+During one controlled tunnel interruption, Studio confirmed backup in **about 2 seconds**. By **44 seconds** from the start, the phone held all four test conversations. The phone stayed powered on. [See the screenshots and what the drill measured →](docs/STUDIO.md#the-outage-drill)
 
 | Version | Where a saved practice goes |
 | --- | --- |
 | [v3.0.3 · Original app](docs/releases/3.0.3.md) | Netlify serves the interface. The Render API saves account history to Neon PostgreSQL. |
 | [v4.0.0 · Phone server](docs/releases/4.0.0.md) | Studio routes requests through Cloudflare to Fastify and PostgreSQL on the Galaxy A51. |
+| [v4.0.1 · Automatic fallback](docs/releases/4.0.1.md) | An encrypted standby keeps the latest session per member and collects changes during an outage. |
 
 **Which site should I use?** Start on [the original app](https://argulab.netlify.app) for guest practice or an email account. [Studio](https://argulab-studio.netlify.app) is a separate pilot for invited members. The two sites have separate accounts and histories.
 
 ## From a first attempt to a better answer
 
-![A map of all nine practice rooms, grouped by the skill you want to work on.](docs/assets/practice-atlas.svg)
+![A simulated debate about public transport in Studio. The backup banner is visible while the coach asks how the proposal would be funded.](docs/assets/backup-debate.png)
+
+*Example from a local simulation using fictional practice data.*
 
 | Practice | Reflect | Return |
 | --- | --- | --- |
@@ -42,7 +45,7 @@ AI practice is for adults. Feedback evaluates submitted text and can be wrong. R
 
 ## Explore the project
 
-![The project grew from MindForge debates to nine practice modes, hosted accounts and Studio on a phone.](docs/assets/release-map.svg)
+![The project grew from MindForge debates to nine practice modes, hosted accounts and Studio on a phone with automatic fallback.](docs/assets/release-map.svg)
 
 [Project story](PROJECT_HISTORY.md) · [Engineering](docs/ENGINEERING.md) · [Studio guide](docs/STUDIO.md) · [Versioning](VERSIONING.md) · [Publication notice](NOTICE.md)
 

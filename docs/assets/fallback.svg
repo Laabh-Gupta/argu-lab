@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="590" viewBox="0 0 1280 590" role="img" aria-labelledby="t d">
+  <title id="t">Who saves a Studio conversation?</title>
+  <desc id="d">The phone writes to PostgreSQL. After two failed checks, Cloudflare saves changes. After two successful checks, Cloudflare still accepts changes while it verifies every write on the phone. Only then does the phone take over again.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1324"/><stop offset="1" stop-color="#222344"/></linearGradient>
+    <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.1" fill="#b7c1ff" opacity=".16"/></pattern>
+  </defs>
+  <rect width="1280" height="590" rx="28" fill="url(#bg)"/>
+  <rect x="802" y="1" width="459" height="108" fill="url(#grid)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="48" y="53" fill="#99f1d6" font-size="18" font-weight="bold" letter-spacing="3.6">STUDIO   /   4.0.1</text>
+    <text x="46" y="112" font-size="46" letter-spacing="-1.4" font-weight="bold" fill="#f8f7ff">Who saves your conversation?</text>
+    <g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M258 230H574m-13-10 13 10-13 10" stroke="#ffce94"/>
+      <path d="M700 230h316m-13-10 13 10-13 10" stroke="#aaadff"/>
+      <path d="M1083 435v42q0 33-33 33H231q-33 0-33-33v-42m-10 13 10-13 10 13" stroke="#77e3cb"/>
+    </g>
+    <g font-size="22" font-weight="bold" text-anchor="middle">
+      <text x="415" y="210" fill="#ffce94">2 failed checks</text>
+      <text x="857" y="210" fill="#c1c3ff">2 successful checks</text>
+    </g>
+    <g fill="none" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#80edd0" transform="translate(198 230)">
+        <circle r="52" fill="#133538" stroke-width="1.6"/>
+        <rect x="-17" y="-29" width="34" height="58" rx="7"/><path d="M-5-22h10M-4 21h8M-8 0l6 6L9-6"/>
+      </g>
+      <g stroke="#ffce94" transform="translate(638 230)">
+        <circle r="52" fill="#392d2a" stroke-width="1.6"/>
+        <path d="M-12 16h-5a13 13 0 0 1-1-26 18 18 0 0 1 35-2 14 14 0 0 1 1 28h-6M0 23V-5M-8 3l8-8 8 8"/>
+      </g>
+      <g stroke="#babcff" transform="translate(1083 230)">
+        <circle r="52" fill="#292d5d" stroke-width="1.6"/>
+        <path d="M-23-5a24 24 0 0 1 42-10l4 6m0-13v13H10M23 5a24 24 0 0 1-42 10l-4-6m0 13V9h13M-9 0l6 6L9-6"/>
+      </g>
+    </g>
+    <g font-size="31" font-weight="bold" fill="#f8f9ff" text-anchor="middle">
+      <text x="198" y="335">Phone</text><text x="638" y="335">Backup</text><text x="1083" y="335">Recovering</text>
+    </g>
+    <g font-size="23" text-anchor="middle" fill="#d2d9ed">
+      <text x="198" y="379">The A51 stores your full</text><text x="198" y="410">history in PostgreSQL.</text>
+      <text x="638" y="379">Cloudflare starts with your latest</text><text x="638" y="410">practice and saves new work.</text>
+      <text x="1083" y="379">Backup keeps writing while</text><text x="1083" y="410">the phone confirms each save.</text>
+    </g>
+    <rect x="328" y="480" width="622" height="60" fill="#17383e" stroke="#70d5ba" rx="30"/>
+    <text x="639" y="518" font-size="23" fill="#9ff3db" font-weight="bold" text-anchor="middle">After verification, the phone takes over again</text>
+  </g>
+</svg>

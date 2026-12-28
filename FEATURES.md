@@ -1,8 +1,8 @@
-[ArguLab](README.md) / **Practice guide** · [Studio](docs/STUDIO.md) · [v4.0.0 notes](docs/releases/4.0.0.md)
+[ArguLab](README.md) / **Practice guide** · [Studio](docs/STUDIO.md) · [v4.0.1 notes](docs/releases/4.0.1.md)
 
 # Choose a conversation to practice
 
-**Release: v4.0.0**
+**Release: v4.0.1**
 
 Pick a room by the skill you want to repeat. Try the same topic in two rooms to see how your approach changes when you have to defend a proposal, negotiate its cost or explain it to an audience.
 
@@ -45,9 +45,19 @@ The [original app](https://argulab.netlify.app/train) supports browser-only gues
 
 [ArguLab Studio](https://argulab-studio.netlify.app) is a separate invite-only pilot for adults. Studio members sign in to use AI. A Galaxy A51 runs the API and stores account history in PostgreSQL. Signing in on a second device retrieves saved work from the same Studio account.
 
-### If Studio opens but sign-in fails
+### If the phone goes offline
 
-Netlify can still load the interface while the phone is unreachable. In v4.0.0, sign-in, server saves and AI all depend on that phone. Keep the tab and its local draft, wait for the phone to reconnect and check that your last turn appears in saved history.
+The banner tells you whether Studio can save your next turn. During an outage, new accounts, profile changes, full exports, history clearing, account deletion and community features wait for the phone.
+
+| What you see | What you can do |
+| --- | --- |
+| **Using the backup server** | Open your latest saved session. With AI available, continue or start another practice. If the banner says AI is paused, keep your draft and review saved work. |
+| **Syncing to the phone** | Continue practicing while Studio checks each save. Older history may still be missing. |
+| **Phone server restored** | Check your full history. Sign in again if you used a temporary login. |
+| **Backup delayed** | Keep working on the phone server. Studio will retry the backup. |
+| **Studio is unreachable** | Keep this tab open and preserve its site data. A local draft may be your only copy. |
+
+An existing email account can sign in on another device for up to one hour during an outage. That temporary login ends when Studio switches back, even if the hour has not elapsed. [See how Studio recovers saved work](docs/STUDIO.md).
 
 ## Save a copy and choose what others see
 

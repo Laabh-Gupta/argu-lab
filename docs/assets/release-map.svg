@@ -1,38 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="390" viewBox="0 0 1280 390" role="img" aria-labelledby="t d">
   <title id="t">ArguLab release history in 2026</title>
-  <desc id="d">04 AUG · v1.0.0 · First debate · Transcript scoring. AUG–SEP · v2.x · Nine rooms · Reviews and history. SEP–NOV · v3.x · Hosted API · Render and Neon. 26 DEC · v4.0.0 · Phone server · Galaxy A51.</desc>
+  <desc id="d">04 AUG · v1.0.0 · First debate · Transcript scoring. AUG–SEP · v2.x · Nine rooms · Reviews and history. SEP–NOV · v3.x · Hosted API · Render and Neon. 26 DEC · v4.0.0 · Phone server · Galaxy A51. 28 DEC · v4.0.1 · Fallback · Verified recovery.</desc>
   <rect x="1" y="1" width="1278" height="388" rx="26" fill="#f6f6fb" stroke="#d9dcea" stroke-width="2"/>
   <g font-family="Arial, Helvetica, sans-serif">
     <text x="42" y="52" font-size="18" font-weight="bold" fill="#6953b1" letter-spacing="3.1">ARGULAB    /    2026</text>
     <text x="40" y="105" font-size="43" fill="#141d34" font-weight="bold" letter-spacing="-1.3">From a single debate to a phone server</text>
-    <path d="M160 209H1120" stroke="#7767b4" stroke-width="3" stroke-dasharray="6 6"/>
-    <g text-anchor="middle" transform="translate(160 0)">
+    <path d="M128 209H1152" stroke="#7767b4" stroke-width="3" stroke-dasharray="6 6"/>
+    <g text-anchor="middle" transform="translate(128 0)">
       <text y="163" fill="#58617a" font-weight="bold" font-size="18" letter-spacing="1.8">04 AUG</text>
       <rect x="-69" y="180" width="138" height="58" rx="29" fill="#202842"/>
       <text y="218" font-size="26" font-weight="bold" fill="#fff">v1.0.0</text>
       <text y="290" font-size="26" font-weight="bold" fill="#141d34">First debate</text>
       <text y="325" font-size="21" fill="#4c566e">Transcript scoring</text>
     </g>
-    <g text-anchor="middle" transform="translate(480 0)">
+    <g text-anchor="middle" transform="translate(384 0)">
       <text y="163" fill="#58617a" font-weight="bold" font-size="18" letter-spacing="1.8">AUG–SEP</text>
       <rect x="-69" y="180" width="138" height="58" rx="29" fill="#202842"/>
       <text y="218" font-size="26" font-weight="bold" fill="#fff">v2.x</text>
       <text y="290" font-size="26" font-weight="bold" fill="#141d34">Nine rooms</text>
       <text y="325" font-size="21" fill="#4c566e">Reviews and history</text>
     </g>
-    <g text-anchor="middle" transform="translate(800 0)">
+    <g text-anchor="middle" transform="translate(640 0)">
       <text y="163" fill="#58617a" font-weight="bold" font-size="18" letter-spacing="1.8">SEP–NOV</text>
       <rect x="-69" y="180" width="138" height="58" rx="29" fill="#202842"/>
       <text y="218" font-size="26" font-weight="bold" fill="#fff">v3.x</text>
       <text y="290" font-size="26" font-weight="bold" fill="#141d34">Hosted API</text>
       <text y="325" font-size="21" fill="#4c566e">Render and Neon</text>
     </g>
-    <g text-anchor="middle" transform="translate(1120 0)">
+    <g text-anchor="middle" transform="translate(896 0)">
       <text y="163" fill="#58617a" font-weight="bold" font-size="18" letter-spacing="1.8">26 DEC</text>
-      <rect x="-69" y="180" width="138" height="58" rx="29" fill="#146451"/>
+      <rect x="-69" y="180" width="138" height="58" rx="29" fill="#5544a0"/>
       <text y="218" font-size="26" font-weight="bold" fill="#fff">v4.0.0</text>
       <text y="290" font-size="26" font-weight="bold" fill="#141d34">Phone server</text>
       <text y="325" font-size="21" fill="#4c566e">Galaxy A51</text>
+    </g>
+    <g text-anchor="middle" transform="translate(1152 0)">
+      <text y="163" fill="#58617a" font-weight="bold" font-size="18" letter-spacing="1.8">28 DEC</text>
+      <rect x="-69" y="180" width="138" height="58" rx="29" fill="#146451"/>
+      <text y="218" font-size="26" font-weight="bold" fill="#fff">v4.0.1</text>
+      <text y="290" font-size="26" font-weight="bold" fill="#141d34">Fallback</text>
+      <text y="325" font-size="21" fill="#4c566e">Verified recovery</text>
     </g>
   </g>
 </svg>

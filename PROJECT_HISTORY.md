@@ -2,11 +2,11 @@
 
 # From one debate to a practice platform.
 
-**Release: v4.0.0**
+**Release: v4.0.1**
 
 ![Milestones from the first MindForge debate to ArguLab Studio.](docs/assets/release-map.svg)
 
-The first prototype scored a debate transcript. By September, users could return to a saved session from another browser. In December the team asked a different question. Could a spare Android phone serve those same conversations?
+The first prototype scored a debate transcript. By September, users could return to a saved session from another browser. In December the team asked a different question. Could a spare Android phone serve those same conversations and recover them after a network interruption?
 
 The early references below identify private source commits. The [version record](VERSIONING.md) explains which milestones were reconstructed and where the public tags begin.
 
@@ -25,6 +25,7 @@ The early references below identify private source commits. The [version record]
 | v3.0.2 — API routing and release maintenance | 26 September 2026 | Explicit API groups, shared paths, error/quota fixes, version checks and task-by-task AI documentation.      |
 | v3.0.3 — resource efficiency                 | 22 November 2026  | Neon migration, fewer autosaves and SQL reads, cursor history, bounded AI recovery and leaner CI.            |
 | [v4.0.0 · Studio](docs/releases/4.0.0.md) | 26 December 2026 | A Galaxy A51 hosts the API and PostgreSQL. |
+| [v4.0.1 · Recovery](docs/releases/4.0.1.md) | 28 December 2026 | A Cloudflare standby accepts saves and verifies recovery. |
 
 </details>
 
@@ -131,6 +132,16 @@ The v3.0.3 release adds compatible cursor pagination, reuse of unchanged validat
 Studio began as an independent pilot on a Samsung Galaxy A51. Netlify still served a web interface. Instead of sending account requests to Render, Studio routed them through a Cloudflare Worker and a tunnel opened by the phone. PostgreSQL ran alongside Fastify in Termux. A developer could shut down the laptop and still save a debate from another device.
 
 The first checks on 26 December covered an invited account, saved practice, a streamed AI response and transcription. The phone depended on Wi-Fi, power and Android background services. [Read the phone architecture notes](docs/releases/4.0.0.md).
+
+## 11. v4.0.1 · Practice through a disconnection
+
+On 27 December the interface could load while the API returned HTTP 503. Manual recovery brought PostgreSQL and the tunnel back online. That gap between a reachable page and a usable session shaped the next change.
+
+![An encrypted backup accepts edits until the phone confirms the changes.](docs/assets/fallback.svg)
+
+The standby began with a small copy of each member’s latest session. During an outage it kept every edited session until the phone acknowledged the changes. On 28 December a controlled tunnel pause exercised the full sequence. Two original sessions and two new ones reached PostgreSQL by 44 seconds from the start. The temporary login ended and the standby returned to a single latest session.
+
+[View the outage screenshots and limitations](docs/STUDIO.md#the-outage-drill) · [Read the v4.0.1 notes](docs/releases/4.0.1.md)
 
 ## What stayed separate
 

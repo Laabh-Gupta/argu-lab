@@ -2,7 +2,7 @@
 
 # Reading ArguLab versions
 
-**Release: v4.0.0**
+**Release: v4.0.1**
 
 ![Selected milestones from the MindForge prototype to ArguLab Studio.](docs/assets/release-map.svg)
 
@@ -17,13 +17,14 @@
 | [v3.0.2](docs/releases/3.0.2.md) | 26 September | Explicit API routing and release checks. |
 | [v3.0.3](docs/releases/3.0.3.md) | 22 November | Neon PostgreSQL, fewer writes and cursor history. |
 | [v4.0.0](docs/releases/4.0.0.md) | 26 December | The Studio API and PostgreSQL run on a Galaxy A51. |
+| [v4.0.1](docs/releases/4.0.1.md) | 28 December | Automatic fallback, temporary sign-in and verified recovery. |
 
 The first two milestones were reconstructed from the named source commits. Their tags were added on 26 September 2026. The v2.0.1 commit already carried its version number and v3.0.1 already had a release tag. There is no v3.0.0 tag. Public documentation tags start at v3.0.2. The December dates identify recorded pilot checks. GitHub shows the actual publication time for each tag and release.
 
 ## Which version am I looking at?
 
-- **Documentation.** The root `VERSION` stores `4.0.0`. The corresponding Git tag is `v4.0.0`. A tag in the public guide identifies the guides and artwork at that milestone.
-- **Studio.** The local build reads its own `VERSION`. Its four package manifests and generated app version must match. Published documentation can precede a deployment. Check the [Studio health response](https://argulab-studio.netlify.app/api/health) for the running build.
+- **Documentation.** The root `VERSION` stores `4.0.1`. The corresponding Git tag is `v4.0.1`. A tag in the public guide identifies the guides and artwork at that milestone.
+- **Studio.** The local build reads its own `VERSION`. Its four package manifests and generated app version must match. Published documentation can precede a deployment. Check the [Studio health response](https://argulab-studio.netlify.app/api/health) for the running build and its active serving mode.
 - **Original app.** The [original health response](https://argulab.netlify.app/api/health) reports the independent v3 service. The Studio release does not migrate its database, accounts or policy acknowledgements.
 
 ## Maintaining the record

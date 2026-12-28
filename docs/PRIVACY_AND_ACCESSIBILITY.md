@@ -1,8 +1,8 @@
-[ArguLab](../README.md) / **Data and accessibility** · [Practice guide](../FEATURES.md) · [v4.0.0 notes](releases/4.0.0.md)
+[ArguLab](../README.md) / **Data and accessibility** · [Practice guide](../FEATURES.md) · [v4.0.1 notes](releases/4.0.1.md)
 
 # Where your practice goes
 
-**Release: v4.0.0**
+**Release: v4.0.1**
 
 A recording, an unfinished draft and a submitted answer follow different paths. If you share a device, check what remains in that browser before you leave.
 
@@ -23,9 +23,20 @@ A recording, an unfinished draft and a submitted answer follow different paths. 
 
 The original [ArguLab app](https://argulab.netlify.app) uses Netlify, Render and Neon PostgreSQL. Its guest history stays in the current browser and does not automatically merge into an account. Opening Studio does not import that history or your original account.
 
-## If the phone is unavailable
+## What the fallback keeps
 
-The web interface can load even when Studio cannot retrieve records. In v4.0.0, the phone must be reachable to sign in, save to PostgreSQL, request AI help or change account data. Keep the browser profile containing your draft and verify the saved session once the phone returns.
+![The phone keeps the full history. An encrypted copy of the latest session supports practice during an outage. Studio checks changes before handing control back to the phone.](assets/fallback.svg)
+
+| Stage | Where the data lives |
+| --- | --- |
+| **Phone connected** | PostgreSQL keeps the full history. A Cloudflare Durable Object stores encrypted records in SQLite. Each member's copy includes the latest saved session, basic profile, time of the last history reset, login fingerprints and a sealed verifier for eligible email accounts. |
+| **Phone unavailable** | The backup keeps the changes to each session you edit. It can recognize an active session or issue a temporary email login for up to one hour. Older sessions may appear on a device that already cached them. |
+| **Sync in progress** | The backup continues accepting saves. The phone confirms each change. A conflicting newer version is kept separately. Confirmed account deletion and history clearing take precedence. |
+| **Phone restored** | Studio refreshes the latest copy and removes the temporary logins, queued changes, AI tickets and temporary counters. Sign in again if you used an outage login. |
+
+The Worker can open encrypted records for recovery and sign-in. The stored backup does not need your raw password or a reusable phone session cookie. The most recent saved session may still be in progress. The browser keeps unsent drafts separately and can retry a pending complete turn after reconnecting.
+
+The backup covers interruptions to the phone connection. It cannot restore an entire lost history. Full account export, clearing history, deletion, profile changes and community features require the phone. After recovery, a provider may still retain earlier database states under its backup policy.
 
 ## Account controls
 
@@ -47,6 +58,7 @@ Netlify, Cloudflare and other providers receive connection metadata where they h
 | Read at a comfortable size | Larger text and light, dark or system themes |
 | Work from a keyboard | Visible focus, labelled form controls and responsive dialogs |
 | Reduce motion or avoid audio | Reduced motion, written answers and on-screen text |
+| Follow a service interruption | A written banner with a status announcement for screen readers, alongside color and an icon |
 
 Automated checks cover both themes and small-screen consent and deletion flows. These checks do not establish full WCAG conformance or compatibility with every assistive technology. Scores are coaching estimates. The demonstration sessions use fictional data.
 

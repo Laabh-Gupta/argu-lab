@@ -2,11 +2,20 @@
 
 # ArguLab changelog
 
-**Release: v4.0.0**
+**Release: v4.0.1**
 
 ![Selected ArguLab milestones in 2026.](docs/assets/release-map.svg)
 
 The v4 entries describe Studio, a separate invitation-only pilot. The original v3 service keeps its own accounts and release cycle. Payments remain unassigned to a release.
+
+## [4.0.1] — 2026-12-28
+
+- Added automatic fallback to a Cloudflare Durable Object with encrypted SQLite records for each member’s latest saved session and sign-in information.
+- Enabled temporary sign-in for existing email accounts and optional backup AI through the same Groq provider.
+- Kept every session changed on standby until the phone verified recovery. Preserved conflicting newer work and honored confirmed account deletions and history clears.
+- Kept drafts in the browser and removed server writes triggered only by the timer. Added visible backup, limited service and recovery states.
+
+[Release notes](docs/releases/4.0.1.md) · [Outage drill and screenshots](docs/STUDIO.md#the-outage-drill)
 
 ## [4.0.0] — 2026-12-26
 

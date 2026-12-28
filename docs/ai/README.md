@@ -1,8 +1,8 @@
-[ArguLab](../../README.md) / **AI task guide** · [Studio](../STUDIO.md) · [v4.0.0 notes](../releases/4.0.0.md)
+[ArguLab](../../README.md) / **AI task guide** · [Studio](../STUDIO.md) · [v4.0.1 notes](../releases/4.0.1.md)
 
 # Which AI handles each task?
 
-**Release: v4.0.0**
+**Release: v4.0.1**
 
 A debate opponent and an interviewer use the same default text model with different instructions. Transcription uses a separate speech model. When you select **Listen**, the browser chooses an available voice.
 
@@ -37,7 +37,11 @@ The default model for both conversation and structured work is Groq-hosted `open
 
 In [Studio](../STUDIO.md), sign in and confirm age and terms to obtain a practice token valid for up to five minutes. The browser sends the AI request directly to the Cloudflare Worker with that token. The phone checks authorization and quotas, calls Groq and streams conversation replies back. Account cookies stay on the separate signed route.
 
-The Galaxy A51 hosts the application and database. Groq runs inference and speech recognition. In v4.0.0, AI requests depend on both the phone connection and the provider. If either is unavailable, preserve your draft and try again when service returns.
+### When the phone drops out
+
+The **backup server** can run the same conversation, review and transcription code through the Worker. Both servers use Groq and share its provider quota. Each server tracks its own application limits. If backup AI is disabled, existing members can still sign in and review their latest saved session. A banner explains when AI is paused.
+
+If a request breaks after the phone may already have sent it to Groq, the gateway does not automatically submit it again on backup. Check your last completed turn before trying again. Recovery synchronizes saved work without generating another answer. [Follow the recovery sequence](../STUDIO.md).
 
 ## Limits in practice
 
