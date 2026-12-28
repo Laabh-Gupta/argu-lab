@@ -1,8 +1,20 @@
+[ArguLab](README.md) / [Project story](PROJECT_HISTORY.md) / [Version record](VERSIONING.md)
+
 # ArguLab changelog
 
-**Release: v3.0.3**
+**Release: v4.0.0**
 
-Selected releases only. The [project story](PROJECT_HISTORY.md) explains the larger milestones; [versioning](VERSIONING.md) explains tags and future updates.
+![Selected ArguLab milestones in 2026.](docs/assets/release-map.svg)
+
+The v4 entries describe Studio, a separate invitation-only pilot. The original v3 service keeps its own accounts and release cycle. Payments remain unassigned to a release.
+
+## [4.0.0] — 2026-12-26
+
+- Introduced Studio on a Galaxy A51 running Node.js, Fastify and PostgreSQL in Termux.
+- Routed signed account requests and token-based AI requests through a Cloudflare Worker and a private outbound tunnel.
+- Added service recovery checks and verified invited sign-in, saved history, streaming and transcription.
+
+[Release notes](docs/releases/4.0.0.md) · [Follow one turn](docs/STUDIO.md#follow-one-turn)
 
 ## [3.0.3] — 2026-11-22
 
@@ -15,14 +27,10 @@ Selected releases only. The [project story](PROJECT_HISTORY.md) explains the lar
 - Reused validated local history while its stored bytes are unchanged, preserving validation and merge behavior after external edits.
 - Narrowed structured-output recovery to generated-JSON failures; permanent provider errors no longer trigger a second generation. Preserved model defaults, rubric and full transcripts.
 - Added stale-run cancellation, registry-package caching, bounded CI/artifact retention and expanded isolated resource/AI/browser regression checks.
-- Applied ten relevant ECC guides and recorded their source provenance and concrete effects. Reserved payment functionality for the future v4.0.0 release.
+- Applied ten relevant ECC guides and recorded their source provenance and concrete effects.
 - Connected footer, policy subtitles and refund-page release text to the generated app version while preserving the independent policy-consent date.
 
 [Full v3.0.3 release notes](docs/releases/3.0.3.md)
-
-## [Unreleased]
-
-- Planned v4.0.0: prepaid practice credits and payments. Billing functionality is not enabled in v3.0.3.
 
 ## [3.0.2] — 2026-09-26
 

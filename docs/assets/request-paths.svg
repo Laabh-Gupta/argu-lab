@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="552" viewBox="0 0 1280 552" role="img" aria-labelledby="t d">
+  <title id="t">How a browser request reaches the Galaxy A51</title>
+  <desc id="d">Account traffic goes via Netlify to the Cloudflare Worker. AI requests reach the Worker with a practice token. Both use the private tunnel to Fastify. Fastify uses a local PostgreSQL socket and contacts Groq for AI.</desc>
+  <defs>
+    <marker id="purple" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="16" refX="10" refY="8" orient="auto"><path d="M0 0l12 8L0 16Z" fill="#6852bb"/></marker>
+    <marker id="teal" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="16" refX="10" refY="8" orient="auto"><path d="M0 0l12 8L0 16Z" fill="#007d73"/></marker>
+    <marker id="ink" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="16" refX="10" refY="8" orient="auto"><path d="M0 0l12 8L0 16Z" fill="#515b72"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1278" height="550" rx="26" fill="#f6f6fb" stroke="#dcdfec" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="925" y="28" width="326" height="496" rx="27" fill="#171e35"/>
+    <g font-size="18" letter-spacing="2.4" font-weight="700">
+      <text x="34" y="74" fill="#636982">WEB</text><path d="M104 68H505" stroke="#cbd0e0" stroke-width="2"/>
+      <text x="572" y="74" fill="#636982">CLOUDFLARE</text>
+      <text x="956" y="74" fill="#94e5cd">GALAXY A51</text>
+    </g>
+    <g fill="none" stroke-width="3.5" stroke-linejoin="round">
+      <path d="M232 177H294" stroke="#6852bb" marker-end="url(#purple)"/>
+      <path d="M505 177h60" stroke="#6852bb" marker-end="url(#purple)"/>
+      <path d="M132 246v55q0 24 24 24h501q24 0 24-24v-48" stroke="#007d73" stroke-dasharray="9 6" marker-end="url(#teal)"/>
+      <path d="M794 177h154" stroke="#515b72" marker-end="url(#ink)"/>
+      <path d="M951 224h-46q-25 0-25 25v155q0 25-25 25h-56" stroke="#007d73" stroke-dasharray="9 6" marker-end="url(#teal)"/>
+      <path d="M1088 251v102" stroke="#b9a8ff"/>
+      <path d="M1081 345l7 10 7-10" stroke="#b9a8ff"/>
+    </g>
+    <g fill="#3b445d" font-size="19" font-weight="600">
+      <text x="858" y="136" text-anchor="middle">Private</text>
+      <text x="858" y="159" text-anchor="middle">tunnel</text>
+      <text x="407" y="307" text-anchor="middle" fill="#006f65">Direct AI request with a practice token</text>
+    </g>
+    <g transform="translate(31 104)">
+      <rect width="202" height="145" rx="21" fill="white" stroke="#d7d9e4" stroke-width="2"/>
+      <rect x="19" y="16" width="44" height="44" rx="13" fill="#eee9ff"/>
+      <g fill="none" stroke="#6852bb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(27 24)"><rect x="1" y="3" width="26" height="22" rx="4"/><path d="M2 10h24M6 6.6h1m4 0h1"/></g>
+      <text x="19" y="94" font-size="26" font-weight="700" fill="#1d2338">Browser</text>
+      <text x="19" y="122" font-size="20" fill="#4d566e">React app</text>
+    </g>
+    <g transform="translate(300 104)">
+      <rect width="205" height="145" rx="21" fill="white" stroke="#d7d9e4" stroke-width="2"/>
+      <rect x="19" y="16" width="44" height="44" rx="13" fill="#eee9ff"/>
+      <g fill="none" stroke="#6852bb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(27 24)"><path d="M2 14h24M14 2v24M5 5l4 4M19 19l4 4M19 9l4-4M5 23l4-4"/><rect x="10" y="10" width="8" height="8" rx="1" fill="#eee9ff"/></g>
+      <text x="19" y="94" font-size="26" font-weight="700" fill="#1d2338">Netlify</text>
+      <text x="19" y="122" font-size="20" fill="#4d566e">Signed proxy</text>
+    </g>
+    <g transform="translate(571 104)">
+      <rect width="222" height="145" rx="21" fill="white" stroke="#d7d9e4" stroke-width="2"/>
+      <rect x="19" y="16" width="44" height="44" rx="13" fill="#eee9ff"/>
+      <g fill="none" stroke="#6852bb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(27 24)"><path d="M14 1 25 6v7q0 9-11 14Q3 22 3 13V6zM9 13l4 4 7-7"/></g>
+      <text x="19" y="94" font-size="26" font-weight="700" fill="#1d2338">Worker</text>
+      <text x="19" y="122" font-size="20" fill="#4d566e">Route checks</text>
+    </g>
+    <g transform="translate(571 357)">
+      <rect width="222" height="145" rx="21" fill="white" stroke="#d7d9e4" stroke-width="2"/>
+      <rect x="19" y="16" width="44" height="44" rx="13" fill="#cdf2e9"/>
+      <g fill="none" stroke="#007d73" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(27 24)"><path d="M3 13v3m5-8v13M14 2v24m6-19v14m5-10v6"/></g>
+      <text x="19" y="94" font-size="26" font-weight="700" fill="#1d2338">Groq</text>
+      <text x="19" y="122" font-size="20" fill="#4d566e">AI and speech</text>
+    </g>
+    <g fill="#252e4b" stroke="#485372" stroke-width="1.5">
+      <rect x="953" y="104" width="270" height="145" rx="20"/>
+      <rect x="953" y="357" width="270" height="145" rx="20"/>
+    </g>
+    <g fill="none" stroke="#95e5cd" stroke-linecap="round" stroke-width="3">
+      <path d="M980 131l13 11-13 11m19 0h17"/>
+      <ellipse cx="996" cy="387" rx="17" ry="6"/><path d="M979 387v20c0 8 34 8 34 0v-20m-34 10c0 8 34 8 34 0"/>
+    </g>
+    <g font-size="27" font-weight="700" fill="#fcfbff">
+      <text x="977" y="196">Fastify</text>
+      <text x="977" y="449">PostgreSQL</text>
+    </g>
+    <g font-size="20" fill="#d2d8ea">
+      <text x="977" y="224">Node.js in Termux</text>
+      <text x="977" y="477">Phone storage</text>
+      <rect x="976" y="279" width="224" height="41" fill="#171e35"/>
+      <text x="1088" y="307" text-anchor="middle">Local Unix socket</text>
+    </g>
+    <g transform="translate(38 401)" font-size="21" fill="#333e57">
+      <path d="M0 0h59" stroke="#6852bb" stroke-width="4"/><text x="78" y="7">Sign in and save practice</text>
+      <path d="M0 41h59" stroke="#007d73" stroke-width="4" stroke-dasharray="9 6"/><text x="78" y="48">Request an AI reply</text>
+      <path d="M0 82h59" stroke="#515b72" stroke-width="4"/><text x="78" y="89">Shared path to the phone</text>
+    </g>
+  </g>
+</svg>

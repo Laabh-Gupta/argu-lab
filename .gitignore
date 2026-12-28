@@ -28,3 +28,7 @@
 /docs/releases/*
 !/docs/releases/3.0.2.md
 !/docs/releases/3.0.3.md
+!/docs/STUDIO.md
+!/docs/releases/4.0.0.md
+!/docs/assets/studio.svg
+!/docs/assets/request-paths.svg

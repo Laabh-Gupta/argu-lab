@@ -1,1 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="654" viewBox="0 0 1200 654" role="img" aria-labelledby="title desc"><title id="title">ArguLab development milestones</title><desc id="desc">August prototype and expanded practice platform; September 12 v2.0.1, deployment split and rename; September 19 v3.0.1 workspaces, speech and privacy; September 26 v3.0.2 routing, AI documentation and version maintenance. The first two milestone tags are retrospective.</desc><g font-family="Arial, Helvetica, sans-serif"><rect width="1200" height="654" rx="20" fill="#11172a"/><text x="44" y="54" font-size="18" fill="#b9afff" font-weight="700" letter-spacing="3">FROM MINDFORGE TO ARGULAB</text><text x="44" y="104" font-size="37" fill="#f8f7fd" font-weight="700" >Built one meaningful change at a time.</text><path d="M44 165h318" stroke="#5f548c" stroke-width="2"/><circle cx="52" cy="165" r="6" fill="#b9afff"/><text x="44" y="201" font-size="17" fill="#b9afff" font-weight="700" letter-spacing="2">01–04 AUG</text><text x="44" y="244" font-size="26" fill="#f8f7fd" font-weight="700" >v1.0.0 stage*</text><text x="44" y="284" font-size="19" fill="#b4bfd2" font-weight="400" >Debate interface</text><text x="44" y="315" font-size="19" fill="#b4bfd2" font-weight="400" >Real transcript scoring</text><path d="M440 165h318" stroke="#5f548c" stroke-width="2"/><circle cx="448" cy="165" r="6" fill="#b9afff"/><text x="440" y="201" font-size="17" fill="#b9afff" font-weight="700" letter-spacing="2">05–30 AUG</text><text x="440" y="244" font-size="26" fill="#f8f7fd" font-weight="700" >The v2.0.0 stage*</text><text x="440" y="284" font-size="19" fill="#b4bfd2" font-weight="400" >Training hub + new modes</text><text x="440" y="315" font-size="19" fill="#b4bfd2" font-weight="400" >Thinking View + AI cast</text><path d="M836 165h318" stroke="#5f548c" stroke-width="2"/><circle cx="844" cy="165" r="6" fill="#b9afff"/><text x="836" y="201" font-size="17" fill="#b9afff" font-weight="700" letter-spacing="2">12 SEP</text><text x="836" y="244" font-size="26" fill="#f8f7fd" font-weight="700" >v2.0.1</text><text x="836" y="284" font-size="19" fill="#b4bfd2" font-weight="400" >Accounts + resumable history</text><text x="836" y="315" font-size="19" fill="#b4bfd2" font-weight="400" >Progress + local recording</text><path d="M44 385h318" stroke="#5f548c" stroke-width="2"/><circle cx="52" cy="385" r="6" fill="#b9afff"/><text x="44" y="421" font-size="17" fill="#b9afff" font-weight="700" letter-spacing="2">12 SEP</text><text x="44" y="464" font-size="26" fill="#f8f7fd" font-weight="700" >The deployment split</text><text x="44" y="504" font-size="19" fill="#b4bfd2" font-weight="400" >Netlify + Render + PostgreSQL</text><text x="44" y="535" font-size="19" fill="#b4bfd2" font-weight="400" >MindForge becomes Argulab</text><path d="M440 385h318" stroke="#5f548c" stroke-width="2"/><circle cx="448" cy="385" r="6" fill="#b9afff"/><text x="440" y="421" font-size="17" fill="#b9afff" font-weight="700" letter-spacing="2">19 SEP</text><text x="440" y="464" font-size="26" fill="#f8f7fd" font-weight="700" >v3.0.1</text><text x="440" y="504" font-size="19" fill="#b4bfd2" font-weight="400" >Workspaces, speech + privacy</text><text x="440" y="535" font-size="19" fill="#b4bfd2" font-weight="400" >Account deletion + accessibility</text><path d="M836 385h318" stroke="#5f548c" stroke-width="2"/><circle cx="844" cy="385" r="6" fill="#b9afff"/><text x="836" y="421" font-size="17" fill="#b9afff" font-weight="700" letter-spacing="2">26 SEP</text><text x="836" y="464" font-size="26" fill="#f8f7fd" font-weight="700" >v3.0.2</text><text x="836" y="504" font-size="19" fill="#b4bfd2" font-weight="400" >API routing + release checks</text><text x="836" y="535" font-size="19" fill="#b4bfd2" font-weight="400" >AI guide + shared versions</text><text x="44" y="608" font-size="16" fill="#8c9ab5" font-weight="700" letter-spacing="1">2026  /  SELECTED MILESTONES</text><text x="440" y="608" font-size="17" fill="#b4bfd2" font-weight="400" >*v1.0.0 / v2.0.0 tags assigned retrospectively.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="390" viewBox="0 0 1280 390" role="img" aria-labelledby="t d">
+  <title id="t">ArguLab release history in 2026</title>
+  <desc id="d">04 AUG · v1.0.0 · First debate · Transcript scoring. AUG–SEP · v2.x · Nine rooms · Reviews and history. SEP–NOV · v3.x · Hosted API · Render and Neon. 26 DEC · v4.0.0 · Phone server · Galaxy A51.</desc>
+  <rect x="1" y="1" width="1278" height="388" rx="26" fill="#f6f6fb" stroke="#d9dcea" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="42" y="52" font-size="18" font-weight="bold" fill="#6953b1" letter-spacing="3.1">ARGULAB    /    2026</text>
+    <text x="40" y="105" font-size="43" fill="#141d34" font-weight="bold" letter-spacing="-1.3">From a single debate to a phone server</text>
+    <path d="M160 209H1120" stroke="#7767b4" stroke-width="3" stroke-dasharray="6 6"/>
+    <g text-anchor="middle" transform="translate(160 0)">
+      <text y="163" fill="#58617a" font-weight="bold" font-size="18" letter-spacing="1.8">04 AUG</text>
+      <rect x="-69" y="180" width="138" height="58" rx="29" fill="#202842"/>
+      <text y="218" font-size="26" font-weight="bold" fill="#fff">v1.0.0</text>
+      <text y="290" font-size="26" font-weight="bold" fill="#141d34">First debate</text>
+      <text y="325" font-size="21" fill="#4c566e">Transcript scoring</text>
+    </g>
+    <g text-anchor="middle" transform="translate(480 0)">
+      <text y="163" fill="#58617a" font-weight="bold" font-size="18" letter-spacing="1.8">AUG–SEP</text>
+      <rect x="-69" y="180" width="138" height="58" rx="29" fill="#202842"/>
+      <text y="218" font-size="26" font-weight="bold" fill="#fff">v2.x</text>
+      <text y="290" font-size="26" font-weight="bold" fill="#141d34">Nine rooms</text>
+      <text y="325" font-size="21" fill="#4c566e">Reviews and history</text>
+    </g>
+    <g text-anchor="middle" transform="translate(800 0)">
+      <text y="163" fill="#58617a" font-weight="bold" font-size="18" letter-spacing="1.8">SEP–NOV</text>
+      <rect x="-69" y="180" width="138" height="58" rx="29" fill="#202842"/>
+      <text y="218" font-size="26" font-weight="bold" fill="#fff">v3.x</text>
+      <text y="290" font-size="26" font-weight="bold" fill="#141d34">Hosted API</text>
+      <text y="325" font-size="21" fill="#4c566e">Render and Neon</text>
+    </g>
+    <g text-anchor="middle" transform="translate(1120 0)">
+      <text y="163" fill="#58617a" font-weight="bold" font-size="18" letter-spacing="1.8">26 DEC</text>
+      <rect x="-69" y="180" width="138" height="58" rx="29" fill="#146451"/>
+      <text y="218" font-size="26" font-weight="bold" fill="#fff">v4.0.0</text>
+      <text y="290" font-size="26" font-weight="bold" fill="#141d34">Phone server</text>
+      <text y="325" font-size="21" fill="#4c566e">Galaxy A51</text>
+    </g>
+  </g>
+</svg>

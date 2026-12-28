@@ -1,17 +1,21 @@
-[ArguLab](README.md) / **Publication scope**
+[ArguLab](README.md) / Publication notice
 
-# Publication notice
+<p align="center"><img src="assets/argulab-logo.png" width="88" alt="ArguLab brain and speech bubble logo" /></p>
 
-**Release: v3.0.3**
+# What this repository publishes
 
-| Public companion                                                             | Private application                                                            |
-| :--------------------------------------------------------------------------- | :----------------------------------------------------------------------------- |
-| Product guides, selected milestones, explanatory graphics and supplied logo. | Application code, prompts, tests, deployment configuration and source history. |
+**Release: v4.0.0**
 
-This repository publishes ArguLab's product descriptions, selected development milestones, explanatory graphics and supplied logo. The application source and its development history are maintained in a separate private repository.
+This repository brings together the product guide, project history, release notes and architecture illustrations for ArguLab and its invitation-only Studio pilot.
 
-No open-source software license is granted by this documentation repository. Publishing these materials does not grant rights to the application's private code or unrestricted use of its branding. Third-party products, fonts and icons retain their respective rights and license terms; deployed notices are available on the app's [licenses page](https://argulab.netlify.app/licenses).
+| Public here | Kept private |
+| --- | --- |
+| Reviewed Markdown, version records, logo, diagrams | App and phone source, personalization code, tests, prompts, deployment settings, credentials and member records |
 
-The live app has its own [Terms of Service](https://argulab.netlify.app/terms) and [Privacy Policy](https://argulab.netlify.app/privacy). Product descriptions are not promises of AI accuracy, outcomes or availability.
+The [version tags](VERSIONING.md) identify snapshots of these materials. The application and its services have their own deployments. Earlier public snapshots may refer to projects that are now private.
 
-[AI task guide](docs/ai/README.md) · [v3.0.3 changes](docs/releases/3.0.3.md) · [Version maintenance](VERSIONING.md)
+No open-source software license is granted by this repository. Third-party products, fonts and icons retain their respective rights and license terms. The [licenses page](https://argulab.netlify.app/licenses) lists deployed notices.
+
+Use the policies on the site you visit. The original app publishes its [terms](https://argulab.netlify.app/terms) and [privacy policy](https://argulab.netlify.app/privacy). The [Studio guide](docs/STUDIO.md) explains access and availability. Recorded test results describe specific checks and carry no uptime guarantee.
+
+[Practice guide](FEATURES.md) · [Privacy and accessibility](docs/PRIVACY_AND_ACCESSIBILITY.md) · [Release notes](docs/releases/4.0.0.md)

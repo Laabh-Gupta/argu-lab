@@ -2,14 +2,13 @@
 
 # From one debate to a practice platform.
 
-**Release: v3.0.3**
+**Release: v4.0.0**
 
-![The selected milestones from the MindForge prototype through the expanded platform, v2.0.1, deployment split, v3.0.1 and v3.0.2.](docs/assets/release-map.svg)
+![Milestones from the first MindForge debate to ArguLab Studio.](docs/assets/release-map.svg)
 
-From the first MindForge prototype to **Argulab v3.0.3**. This is a curated account of changes that materially altered the app, reconstructed from commit messages, file changes and implementation records through **22 November 2026**. Routine generated changes, merges and small fixes are omitted. The graphic above illustrates the earlier milestones through v3.0.2; the table includes the current release.
+The first prototype scored a debate transcript. By September, users could return to a saved session from another browser. In December the team asked a different question. Could a spare Android phone serve those same conversations?
 
-> [!NOTE]
-> The project records v1.0.0, v2.0.0, v2.0.1, v3.0.1, v3.0.2 and v3.0.3. The first two stages are reconstructed from significant commits; their annotated tags were added retrospectively on 26 September 2026. v2.0.1 already had an explicitly named source commit; v3.0.1 already had its release tag. Original commits and dates are preserved. See [version maintenance](VERSIONING.md) for the selected snapshots. Commit IDs refer to private source history, which is not copied to the public repository.
+The early references below identify private source commits. The [version record](VERSIONING.md) explains which milestones were reconstructed and where the public tags begin.
 
 <details>
 <summary><strong>Open the date and milestone index</strong></summary>
@@ -19,12 +18,13 @@ From the first MindForge prototype to **Argulab v3.0.3**. This is a curated acco
 | v1.0.0 — initial MindForge prototype         | 1–4 August 2026   | App shell, dashboard and debate flow, followed by real transcript scoring.                                   |
 | v2.0.0 — expanded practice platform          | 5–30 August 2026  | Training hub, multiple modes, structured reviews, shared navigation and moderated group discussion.          |
 | v2.0.1 — complete practice workflows         | 12 September 2026 | Resumable history, first-party accounts, real progress, local recording, exports and automated verification. |
-| Deployment and Argulab transition            | 12 September 2026 | Separate frontend/API deployment, hosted PostgreSQL, verified database TLS and the Argulab name.             |
+| Deployment and ArguLab transition            | 12 September 2026 | Separate frontend/API deployment, hosted PostgreSQL, verified database TLS and the ArguLab name.             |
 | Modular workspaces and speech                | 19 September 2026 | Clear ownership of frontend/backend/shared code, opt-in transcription, read-aloud and fictional demo data.   |
 | v3.0.1 — privacy and accessibility           | 19 September 2026 | Policies, adult/terms acknowledgements, account export/deletion and accessibility improvements.              |
 | Logo refresh                                 | 19 September 2026 | New brain-and-speech-bubble logo supplied for the current app.                                               |
 | v3.0.2 — API routing and release maintenance | 26 September 2026 | Explicit API groups, shared paths, error/quota fixes, version checks and task-by-task AI documentation.      |
 | v3.0.3 — resource efficiency                 | 22 November 2026  | Neon migration, fewer autosaves and SQL reads, cursor history, bounded AI recovery and leaner CI.            |
+| [v4.0.0 · Studio](docs/releases/4.0.0.md) | 26 December 2026 | A Galaxy A51 hosts the API and PostgreSQL. |
 
 </details>
 
@@ -71,18 +71,18 @@ This release also added local recording with playback/download, report and JSON 
 
 Selected evidence: `1e7ebb4` — **MindForge v 2.0.1**, 12 September. Its implementation record documents the completed workflows and the limitations that still remained.
 
-## 4. Separate deployment and the Argulab name
+## 4. Separate deployment and the ArguLab name
 
 The application was then adapted for a static frontend on Netlify and a separate Fastify API on Render. PostgreSQL hosted by Supabase replaced production SQLite while Better Auth continued to manage accounts on the backend.
 
-The split added a same-origin account proxy, a direct API path for AI streaming, database persistence/import checks and compatible frontend dependencies. Verified TLS secured the hosted database connection. The public-facing name became Argulab, with documentation for the actual deployment; compatibility identifiers were retained to preserve existing accounts and history.
+The split added a same-origin account proxy, a direct API path for AI streaming, database persistence/import checks and compatible frontend dependencies. Verified TLS secured the hosted database connection. The public-facing name became ArguLab, with documentation for the actual deployment; compatibility identifiers were retained to preserve existing accounts and history.
 
 <details>
 <summary><strong>Source milestones for this stage</strong></summary>
 
 - `238e48d` — **Split deployment on main and fix Vite dependency compatibility**, 12 September.
 - `0c936c8` — **Configure verified Supabase TLS in backend deployment**, 12 September.
-- `9b4cfc8` — **Rename app to Argulab and document setup and deployment**, 12 September.
+- `9b4cfc8` — **Rename app to ArguLab and document setup and deployment**, 12 September.
 
 </details>
 
@@ -102,7 +102,7 @@ The release reduced unnecessary authentication metadata, clarified optional audi
 
 The release validation recorded 47 unit/integration tests and 21 browser tests, plus persistence, import, build, type, accessibility and credential checks. Netlify and Render deployments and existing demo history were checked. These are engineering results, not guarantees of legal compliance, complete accessibility or uninterrupted availability.
 
-Selected evidence: `48c68ef` — **Argulab v3.0.1**, 19 September; annotated source tag **`v3.0.1`**.
+Selected evidence: `48c68ef` — **ArguLab v3.0.1**, 19 September; annotated source tag **`v3.0.1`**.
 
 ## 7. Current branding — logo refresh
 
@@ -116,20 +116,24 @@ The routing upgrade passed 58 backend/integration tests and 21 browser tests, in
 
 [Read the v3.0.2 release notes](docs/releases/3.0.2.md) · [AI task guide](docs/ai/README.md) · [Changelog](CHANGELOG.md)
 
-## 9. Current release — ArguLab v3.0.3
+## 9. Hosted PostgreSQL — ArguLab v3.0.3
 
 Production PostgreSQL moved to Neon with verified account/history transfer. Source commits `dc2af9c` and `5462f76` record the migration tooling and the first resource pass. Ordinary cloud autosaves became 30-second checkpoints while local drafts, completion, ownership checks and offline recovery remained intact. SQL reads were combined and targeted indexes reduced expiry/community query work.
 
 The v3.0.3 release adds compatible cursor pagination, reuse of unchanged validated local history, bounded recovery for generated-JSON failures, and a stable evaluation rubric prefix. CI cancels obsolete work, caches registry packages and keeps failure artifacts for a bounded time. Ten relevant ECC guides inform implementation and verification; model defaults, nine practice modes and account boundaries remain intact.
 
-[Read the v3.0.3 release notes](docs/releases/3.0.3.md). Payment functionality is reserved for the future **v4.0.0** milestone and is not activated by this release.
+[Read the v3.0.3 release notes](docs/releases/3.0.3.md).
 
-## What remains separate from completed features
+## 10. v4.0.0 · A phone takes over the server role
 
-Google sign-in and password-recovery email still require their live provider setup. AI review assesses submitted text, not vocal delivery. Human multiplayer, paid subscriptions and independently verified outcome claims are not part of the current release.
+![A Galaxy A51 running the Studio pilot in Termux.](docs/assets/studio.svg)
 
-The project now publishes product documentation separately from its private source. This history is intentionally present in both repositories so the same milestones can be read without exposing implementation files, credentials or source history.
+Studio began as an independent pilot on a Samsung Galaxy A51. Netlify still served a web interface. Instead of sending account requests to Render, Studio routed them through a Cloudflare Worker and a tunnel opened by the phone. PostgreSQL ran alongside Fastify in Termux. A developer could shut down the laptop and still save a debate from another device.
 
----
+The first checks on 26 December covered an invited account, saved practice, a streamed AI response and transcription. The phone depended on Wi-Fi, power and Android background services. [Read the phone architecture notes](docs/releases/4.0.0.md).
 
-[Back to ArguLab](README.md) · [Open the current app ↗](https://argulab.netlify.app)
+## What stayed separate
+
+The original app and Studio use separate accounts and databases. The public guide records both architectures. Application source and deployment settings remain private. Paid subscriptions and vocal delivery grading remain outside these milestones.
+
+[Back to ArguLab](README.md) · [All changes](CHANGELOG.md) · [Version record](VERSIONING.md)

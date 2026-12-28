@@ -1,131 +1,63 @@
-[ArguLab](README.md) / **The practice atlas** · [History](PROJECT_HISTORY.md) · [Data and accessibility](docs/PRIVACY_AND_ACCESSIBILITY.md)
+[ArguLab](README.md) / **Practice guide** · [Studio](docs/STUDIO.md) · [v4.0.0 notes](docs/releases/4.0.0.md)
 
-# Find the conversation you want to practice.
+# Choose a conversation to practice
 
-**Release: v3.0.3**
+**Release: v4.0.0**
 
-**PRODUCT GUIDE**
+Pick a room by the skill you want to repeat. Try the same topic in two rooms to see how your approach changes when you have to defend a proposal, negotiate its cost or explain it to an audience.
 
-![Nine practice modes grouped by the kind of conversation: make your case, find your voice, read the room.](docs/assets/practice-atlas.svg)
+![Nine practice rooms grouped into Make your case, Find your voice and Read the room.](docs/assets/practice-atlas.svg)
 
-## Make your case
+## Nine ways to practice
 
-| Room                | Your role               | What you work through                                                                                 |
-| :------------------ | :---------------------- | :---------------------------------------------------------------------------------------------------- |
-| **Debate Arena**    | Defend a position       | Present an argument, respond to Socratic challenges, clarify your position and review the discussion. |
-| **Negotiation**     | Work with a counterpart | Navigate a scenario, priorities, concessions and trade-offs.                                          |
-| **Case Discussion** | Make a recommendation   | Frame a problem, reason through evidence and explain your proposed decision.                          |
+| Make your case | Your task | Try this |
+| --- | --- | --- |
+| **Debate Arena** | Defend a claim and respond to challenges. | Should the city make buses free? |
+| **Negotiation** | Balance priorities and trade concessions. | Agree on a fare discount without cutting routes. |
+| **Case Discussion** | Weigh evidence and recommend a decision. | Decide which two routes deserve extra buses. |
 
-## Find your voice
+| Find your voice | Your task | Try this |
+| --- | --- | --- |
+| **Interview Simulator** | Choose a role and answer follow-up questions. | Apply to lead the city's transport team. |
+| **Public Speaking** | Organize a speech for a particular audience. | Explain the new fares at a town meeting. |
+| **Extempore** | Prepare briefly for a generated topic and respond against the clock. | Make one claim, give an example and close. |
 
-| Room                    | Your role             | What you work through                                                                            |
-| :---------------------- | :-------------------- | :----------------------------------------------------------------------------------------------- |
-| **Interview Simulator** | Answer as a candidate | Choose a format, describe your background or target role, then respond to contextual follow-ups. |
-| **Public Speaking**     | Structure a speech    | Work on a topic and review the submitted content, organization and reasoning.                    |
-| **Extempore**           | Think on your feet    | Receive a generated topic, prepare, then work through a timed response.                          |
+| Read the room | Your task | Try this |
+| --- | --- | --- |
+| **Group Discussion** | Join an AI moderator and simulated participants. | Build on one point before disagreeing with another. |
+| **Real-World Simulation** | Respond to stakeholders as events unfold. | Explain a service delay to commuters. |
+| **Observer Mode** | Read a generated exchange and answer analysis questions. | Identify a claim the group never tested. |
 
-## Read the room
+The examples suggest practice goals. Rooms with generated prompts supply their own scenarios. Other participants are simulated by AI. You can request responses in English, Hindi or a mix of both.
 
-| Room                      | Your role                | What you work through                                                                  |
-| :------------------------ | :----------------------- | :------------------------------------------------------------------------------------- |
-| **Group Discussion**      | Join the conversation    | Contribute to a simulated room with an AI moderator and distinct participants.         |
-| **Real-World Simulation** | Take a scenario role     | Respond to simulated stakeholders, context and events.                                 |
-| **Observer Mode**         | Analyze the conversation | Read a generated discussion, answer analysis questions and review your interpretation. |
+## From first draft to review
 
-> [!NOTE]
-> Participants are AI-generated. These modes do not connect you to live human practice partners.
+1. **Choose a topic and difficulty.** Set a role where the room supports one.
+2. **Type or record.** Pause, resume, play back or download a recording locally. Select **Transcribe** to send the audio for processing. Review the text before choosing **Send**. The recorder allows two minutes and uploads are limited to 4 MB.
+3. **Reflect on the exchange.** Thinking View explains argument techniques where available. A review can score 15 dimensions and suggest what to try next. Change preset or custom weights to recalculate a score without adding a completion.
+4. **Come back to it.** Resume a saved conversation or compare finished sessions using activity, streaks, levels, achievements and skill trends.
 
-## A session is more than a chat
+Scores describe submitted text. They cannot assess pronunciation or predict an exam or hiring decision. Check factual claims independently, including any evidence the AI suggests.
 
-```mermaid
-flowchart TD
-    A[Topic + difficulty + supported role] --> B[Conversation]
-    B --> C[Saved transcript and resumable state]
-    C --> D[Mode-specific review]
-    D --> E[Strengths and weaknesses]
-    D --> F[Reasoning and evidence]
-    D --> G[Suggested next steps]
-    D --> H[Preset or custom scoring weights]
-```
+## Where to sign in
 
-**15 review dimensions** support preset profiles and custom weights. Re-scoring changes how a review is weighted; it does not award a second completion. Thinking View provides structured argument analysis where supported, rather than access to hidden model reasoning.
+The [original app](https://argulab.netlify.app/train) supports browser-only guest history. Guest sessions stay in that browser and do not automatically move to an account. The demo collection uses 18 fictional sessions across the nine rooms.
 
-Response preferences support **English**, **Hindi** and **mixed language**. AI output may be inaccurate, suggested evidence is not independently fact-checked, and scores do not predict examination, admission or employment outcomes.
+[ArguLab Studio](https://argulab-studio.netlify.app) is a separate invite-only pilot for adults. Studio members sign in to use AI. A Galaxy A51 runs the API and stores account history in PostgreSQL. Signing in on a second device retrieves saved work from the same Studio account.
 
-## Audio with a clear handoff
+### If Studio opens but sign-in fails
 
-```mermaid
-flowchart LR
-    A[Record in your tab] --> B{Your choice}
-    B --> C[Play back or download]
-    B -->|Choose Transcribe| D[Groq speech-to-text]
-    D --> E[Editable draft]
-    E -->|Choose Send| F[Conversation]
-    F -->|Choose Listen| G[Browser read-aloud]
-```
+Netlify can still load the interface while the phone is unreachable. In v4.0.0, sign-in, server saves and AI all depend on that phone. Keep the tab and its local draft, wait for the phone to reconnect and check that your last turn appears in saved history.
 
-Recording alone uploads nothing. Transcription sends audio through the backend only after your explicit action. Review and edit the returned text before sending it. Read-aloud uses the browser or operating system; some voices may process text remotely.
+## Save a copy and choose what others see
 
-| On your device                                 | At the transcription boundary                                         | When audio is unavailable                            |
-| :--------------------------------------------- | :-------------------------------------------------------------------- | :--------------------------------------------------- |
-| Record, pause, resume, play back and download. | Separate quotas, a two-minute recorder limit and a 4 MB upload limit. | Continue with written input; browser support varies. |
+| Goal | What to use |
+| --- | --- |
+| Keep one discussion | Create a text report or use Print to save a PDF. |
+| Take a copy of your data | Export practice or account records as JSON. Save recordings separately from the recording tab. |
+| Share progress | Opt into the leaderboard with a display name and totals. Your email and transcripts stay out of the listing. |
+| Remove data | Open **Settings → Your data** to clear history or delete an account. Keep any exports you need first. |
 
-<details>
-<summary><strong>Model defaults and request budgets</strong></summary>
+Switch between light, dark and system themes. Larger text, keyboard navigation, visible focus and reduced motion are available. **Listen** uses a browser or operating-system voice. You can type every answer without enabling a microphone.
 
-| Capability              | Default provider/model        | Application limits                                                            |
-| :---------------------- | :---------------------------- | :---------------------------------------------------------------------------- |
-| Conversation and review | Groq `openai/gpt-oss-120b`    | 60 per visitor/hour; 600 across the app/hour.                                 |
-| Transcription           | Groq `whisper-large-v3-turbo` | 10 per visitor/hour; 20 per visitor/day; 100 globally/day; 5 globally/minute. |
-| Read-aloud              | Browser speech synthesis      | No Groq request; voice support depends on the device.                         |
-
-These are configured defaults, not a promise of provider availability or unlimited free capacity. Provider quotas also apply. A separate API key does not necessarily provide a separate provider quota.
-
-</details>
-
-## Build a practice record
-
-| Resume                                                   | Notice patterns                                                              | Choose visibility                                                  |
-| :------------------------------------------------------- | :--------------------------------------------------------------------------- | :----------------------------------------------------------------- |
-| Return to unfinished sessions and completed transcripts. | See saved activity, calendar streaks, levels, achievements and skill trends. | Opt into the leaderboard with a display name and aggregate totals. |
-
-Guest history stays in the current browser. Account history can be retrieved after signing in on another device. Guest sessions are not automatically merged into an account. Public leaderboard entries exclude private transcripts and email addresses.
-
-**Demonstration content:** a separate dataset contains **18 fictional sessions across nine modes**. These illustrate workflows and reviews; they are not customer testimonials. Demo credentials are not published here.
-
-## Take your work with you
-
-| Output                   | Use it for                                     |
-| :----------------------- | :--------------------------------------------- |
-| **Text report**          | A readable record of selected session content. |
-| **Print / save as PDF**  | A report to keep or share.                     |
-| **JSON export**          | A copy of practice or account data.            |
-| **Local audio download** | Your recording, saved from the current tab.    |
-
-**Settings → Your data** also provides history clearing and permanent account deletion. Email accounts require the current password; Google-only accounts require a recent sign-in when that provider is enabled. Active records and sessions are removed; exports, other-device copies and provider backups/logs have separate retention.
-
-## Make the interface fit
-
-| Appearance                                  | Interaction                                                                 | Alternatives                                               |
-| :------------------------------------------ | :-------------------------------------------------------------------------- | :--------------------------------------------------------- |
-| Light, dark and system themes; larger text. | Keyboard navigation, visible focus, labelled inputs and responsive dialogs. | Reduced motion and written input alongside optional audio. |
-
-The checks introduced in v3.0.1 continue in v3.0.3, including automated checks in both themes and small-screen consent/deletion checks. This does not establish complete WCAG conformance.
-
-<details>
-<summary><strong>Current release boundaries</strong></summary>
-
-- Adults only, using self-declaration rather than identity verification; no children's accounts or parental-consent flow.
-- Google OAuth and recovery email need their live provider setup completed.
-- No payments, subscriptions, advertisements, marketing email list or analytics-tracking SDK.
-- No real-time human multiplayer, identity-verified competition, vocal-delivery grading or guaranteed AI accuracy.
-
-</details>
-
----
-
-[Open a practice room ↗](https://argulab.netlify.app/train) · [Back to the product guide](README.md) · [See how the app evolved](PROJECT_HISTORY.md)
-
-[AI task guide](docs/ai/README.md) · [v3.0.3 changes](docs/releases/3.0.3.md) · [Version maintenance](VERSIONING.md)
-
-This release improves routing reliability and release tracking; it preserves the same model defaults and optional speech flow.
+[Data and accessibility](docs/PRIVACY_AND_ACCESSIBILITY.md) · [AI tasks and limits](docs/ai/README.md) · [Engineering](docs/ENGINEERING.md) · [Project history](PROJECT_HISTORY.md)

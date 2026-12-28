@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" width="1280" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">ArguLab Studio · Android phone server</title>
+  <desc id="desc">A Samsung Galaxy A51 running Fastify, PostgreSQL and a private tunnel through Termux. Diagram of the pilot hardware, not live telemetry.</desc>
+  <defs>
+    <radialGradient id="base" cx="78%" cy="47%" r="72%"><stop stop-color="#342c62"/><stop offset=".53" stop-color="#161b36"/><stop offset="1" stop-color="#0d1223"/></radialGradient>
+    <linearGradient id="edge" x1=".22" y1="0" x2=".7" y2="1"><stop stop-color="#c9cced"/><stop offset=".17" stop-color="#5e6099"/><stop offset=".55" stop-color="#9296c4"/><stop offset=".86" stop-color="#383f63"/><stop offset="1" stop-color="#a9b3d9"/></linearGradient>
+    <linearGradient id="glass" x1=".5" y1="0" x2=".7" y2="1"><stop stop-color="#393665"/><stop offset=".52" stop-color="#131b32"/><stop offset="1" stop-color="#111528"/></linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#72e6d2" stop-opacity=".35"/><stop offset="1" stop-color="#72e6d2" stop-opacity="0"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.2" fill="#9b9bcd" opacity=".24"/></pattern>
+  </defs>
+  <rect width="1280" height="480" rx="28" fill="url(#base)"/>
+  <rect x="624" y="10" width="639" height="460" fill="url(#dots)"/>
+  <g fill="none" stroke="#a995ff" opacity=".28">
+    <ellipse cx="972" cy="240" rx="286" ry="128" transform="rotate(-28 972 240)"/>
+    <ellipse cx="972" cy="240" rx="286" ry="128" transform="rotate(28 972 240)"/>
+    <circle cx="972" cy="240" r="211" stroke-dasharray="3 10"/>
+    <circle cx="972" cy="240" r="174"/>
+  </g>
+  <g fill="none" stroke="#9586f3" stroke-width="2" stroke-linecap="round">
+    <path d="M705 151h39l33 33h90M1095 177h58l33-33h48M1074 298h100l32 32h30" opacity=".65"/>
+    <path d="M682 305h72l38-38h82M1090 229h111" stroke="#71e3c6" opacity=".78"/>
+    <g fill="#9586f3"><circle cx="705" cy="151" r="4"/><circle cx="1234" cy="144" r="4"/><circle cx="1236" cy="330" r="4"/></g>
+    <g fill="#7cf1d1" stroke="#7cf1d1"><circle cx="682" cy="305" r="4"/><circle cx="1201" cy="229" r="4"/></g>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g transform="translate(63 66)">
+      <path d="M0 10Q0 0 10 0h32q10 0 10 10v20q0 10-10 10H23L8 51V40q-8 0-8-10Z" fill="#b4a4ff"/>
+      <path d="M13 20h6m6 0h2m6 0h6" stroke="#231e45" stroke-width="5" stroke-linecap="round"/>
+      <text x="76" y="29" font-size="19" letter-spacing="3.8" font-weight="700" fill="#c8c3f3">ANDROID  /  SELF-HOSTING</text>
+    </g>
+    <text x="58" y="217" font-size="85" font-weight="700" letter-spacing="-4" fill="#fbfaff">ArguLab <tspan fill="#b9a8ff">Studio</tspan></text>
+    <text x="64" y="277" font-size="32" fill="#d9dfef">A Galaxy A51 runs the API and database.</text>
+    <path d="M64 330H641" stroke="#3e4864"/>
+    <g font-size="28" font-weight="700" fill="#f6f7ff">
+      <text x="64" y="388">Android 13</text><text x="292" y="388">8 cores</text><text x="488" y="388">8 GB</text>
+    </g>
+    <g font-size="16" letter-spacing="2" fill="#8fe3d1" font-weight="600">
+      <text x="65" y="420">TERMUX</text><text x="293" y="420">ARM64</text><text x="489" y="420">RAM</text>
+    </g>
+    <g transform="translate(859 33) rotate(8 113 207)">
+      <rect x="7" y="7" width="230" height="419" rx="37" fill="#070b18" opacity=".52"/>
+      <rect x="225" y="80" width="6" height="62" rx="3" fill="#858aa9"/>
+      <rect x="225" y="156" width="6" height="34" rx="3" fill="#858aa9"/>
+      <rect width="227" height="414" rx="34" fill="#080b16" stroke="url(#edge)" stroke-width="5"/>
+      <rect x="8" y="8" width="211" height="398" rx="27" fill="url(#glass)"/>
+      <circle cx="113.5" cy="22" r="6" fill="#080c17" stroke="#474e72"/>
+      <circle cx="112" cy="21" r="1.8" fill="#303957"/>
+      <path d="M28 53l8 7-8 7m13 0h11" fill="none" stroke="#8fe3d1" stroke-linecap="round" stroke-width="3"/>
+      <text x="63" y="68" font-size="22" font-weight="700" fill="#fbfcff">Termux</text>
+      <path d="M26 108h175M26 130h175M26 152h175" stroke="#4b5379" stroke-dasharray="3 5"/>
+      <path d="M26 136h19l10-12 11 9h15l11-29 12 37 10-13h16l14-29 12 23h13l10-9h21v45H26Z" fill="url(#wave)"/>
+      <path d="M26 136h19l10-12 11 9h15l11-29 12 37 10-13h16l14-29 12 23h13l10-9h21" stroke="#7fe7cc" stroke-width="3" fill="none" stroke-linejoin="round"/>
+    <g transform="translate(22 177)">
+      <rect width="183" height="46" rx="12" fill="#1e263e" stroke="#384262"/>
+      <g transform="translate(2 5)" fill="none" stroke="#b6abff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 12 6 5-6 5m10 0h6"/></g>
+      <text x="43" y="29" fill="#f3f6ff" font-size="18" font-weight="600">Fastify</text>
+      <circle cx="163" cy="23" r="5" fill="#77ebbd"/>
+    </g>
+    <g transform="translate(22 232)">
+      <rect width="183" height="46" rx="12" fill="#1e263e" stroke="#384262"/>
+      <g transform="translate(2 5)" fill="none" stroke="#b6abff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="18" cy="11.5" rx="8" ry="3"/><path d="M10 12v12c0 4 16 4 16 0V12m-16 6c0 4 16 4 16 0"/></g>
+      <text x="43" y="29" fill="#f3f6ff" font-size="18" font-weight="600">PostgreSQL</text>
+      <circle cx="163" cy="23" r="5" fill="#77ebbd"/>
+    </g>
+    <g transform="translate(22 287)">
+      <rect width="183" height="46" rx="12" fill="#1e263e" stroke="#384262"/>
+      <g transform="translate(2 5)" fill="none" stroke="#b6abff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 15-3 3a5 5 0 0 0 7 7l3-3m4-3 3-3a5 5 0 0 0-7-7l-3 3m-3 9 8-8"/></g>
+      <text x="43" y="29" fill="#f3f6ff" font-size="18" font-weight="600">Tunnel</text>
+      <circle cx="163" cy="23" r="5" fill="#77ebbd"/>
+    </g>
+      <g stroke-linecap="round"><path d="M32 364h163" stroke="#383e57" stroke-width="4"/><path d="M32 364h100" stroke="#ad9cf7" stroke-width="4"/><path d="M82 392h63" stroke="#b4bdd5" stroke-width="3"/></g>
+    </g>
+  </g>
+</svg>
