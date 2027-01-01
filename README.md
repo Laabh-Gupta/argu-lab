@@ -9,7 +9,7 @@
 
 # arguLab
 
-**Release: v5.0.1** · [Practice and review models](docs/releases/5.0.1.md) · [AI task guide](docs/ai/README.md)
+**Release: v5.0.1** · [Release notes](docs/releases/5.0.1.md) · [AI models and why we use them](docs/AI_MODELS.md) · [AI tasks and limits](docs/ai/README.md) · [Achievements and XP](docs/ACHIEVEMENTS.md)
 
 Practice a difficult conversation before you have to have it. Defend a position, face a follow-up question or explain a decision to a simulated audience. Review which claims needed evidence, then try the same scenario again.
 

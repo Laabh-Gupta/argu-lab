@@ -10,6 +10,8 @@
 !/assets/argulab-logo.png
 !/docs/
 /docs/*
+!/docs/ACHIEVEMENTS.md
+!/docs/AI_MODELS.md
 !/docs/ENGINEERING.md
 !/docs/PRIVACY_AND_ACCESSIBILITY.md
 !/docs/assets/
