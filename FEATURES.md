@@ -1,12 +1,22 @@
-[ArguLab](README.md) / **Practice guide** · [Studio](docs/STUDIO.md) · [v4.0.1 notes](docs/releases/4.0.1.md)
+[ArguLab](README.md) / **Practice guide** · [Studio](docs/STUDIO.md) · [v5.0.0 notes](docs/releases/5.0.0.md)
 
 # Choose a conversation to practice
 
-**Release: v4.0.1**
+**Release: v5.0.0**
 
 Pick a room by the skill you want to repeat. Try the same topic in two rooms to see how your approach changes when you have to defend a proposal, negotiate its cost or explain it to an audience.
 
 ![Nine practice rooms grouped into Make your case, Find your voice and Read the room.](docs/assets/practice-atlas.svg)
+
+## Using the hosted dashboard
+
+- **Overview** shows your latest unfinished session. Choose **Resume** to return to that room. On a first visit you can pick a starter topic.
+- **Rooms** opens the full directory. Use the search button, **Ctrl K** or **⌘ K** to find a page, a room or a saved topic.
+- **History** filters by topic, room or status. **Pending** means a completed session is still waiting for a review.
+- **Progress** shows all 14 individual skill averages. The fifteenth score is the overall rating. Change the summary period or print the weekly report.
+- **Practice activity** counts completed sessions. Open a point to see its day or week. Select **Daily goal** to choose a target between one and ten.
+
+[See Paper on a desktop](docs/assets/overview-paper.png) · [On a phone](docs/assets/overview-mobile.png) · [In Dark](docs/assets/overview-dark.png)
 
 ## Nine ways to practice
 
@@ -68,6 +78,6 @@ An existing email account can sign in on another device for up to one hour durin
 | Share progress | Opt into the leaderboard with a display name and totals. Your email and transcripts stay out of the listing. |
 | Remove data | Open **Settings → Your data** to clear history or delete an account. Keep any exports you need first. |
 
-Switch between light, dark and system themes. Larger text, keyboard navigation, visible focus and reduced motion are available. **Listen** uses a browser or operating-system voice. You can type every answer without enabling a microphone.
+The hosted dashboard starts in Paper. The top bar names the active theme and cycles through Paper, Light and Dark. Choose System in Settings to match your device. Larger text, keyboard navigation, visible focus and reduced motion are available. **Listen** uses a browser or operating-system voice. You can type every answer without enabling a microphone.
 
 [Data and accessibility](docs/PRIVACY_AND_ACCESSIBILITY.md) · [AI tasks and limits](docs/ai/README.md) · [Engineering](docs/ENGINEERING.md) · [Project history](PROJECT_HISTORY.md)

@@ -1,8 +1,8 @@
-[ArguLab](../README.md) / **Data and accessibility** · [Practice guide](../FEATURES.md) · [v4.0.1 notes](releases/4.0.1.md)
+[ArguLab](../README.md) / **Data and accessibility** · [Practice guide](../FEATURES.md) · [v5.0.0 notes](releases/5.0.0.md)
 
 # Where your practice goes
 
-**Release: v4.0.1**
+**Release: v5.0.0**
 
 A recording, an unfinished draft and a submitted answer follow different paths. If you share a device, check what remains in that browser before you leave.
 
@@ -55,12 +55,12 @@ Netlify, Cloudflare and other providers receive connection metadata where they h
 
 | Need | Available controls |
 | --- | --- |
-| Read at a comfortable size | Larger text and light, dark or system themes |
+| Read at a comfortable size | Larger text and Paper, Light, Dark or System on the hosted site |
 | Work from a keyboard | Visible focus, labelled form controls and responsive dialogs |
 | Reduce motion or avoid audio | Reduced motion, written answers and on-screen text |
 | Follow a service interruption | A written banner with a status announcement for screen readers, alongside color and an icon |
 
-Automated checks cover both themes and small-screen consent and deletion flows. These checks do not establish full WCAG conformance or compatibility with every assistive technology. Scores are coaching estimates. The demonstration sessions use fictional data.
+Automated checks cover Paper, Light and Dark on the hosted site as well as small-screen consent and deletion flows. The activity line has visible counts and keyboard-accessible links. Topic search filters the current learner’s session list in the browser. These checks do not establish full WCAG conformance or compatibility with every assistive technology. Scores are coaching estimates. The demonstration sessions use fictional data.
 
 Read the policies on the site you use. The original app publishes its [privacy policy](https://argulab.netlify.app/privacy), [terms](https://argulab.netlify.app/terms), [cookie policy](https://argulab.netlify.app/cookies), [accessibility statement](https://argulab.netlify.app/accessibility) and [licenses](https://argulab.netlify.app/licenses).
 

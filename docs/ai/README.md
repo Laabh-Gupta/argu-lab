@@ -1,8 +1,8 @@
-[ArguLab](../../README.md) / **AI task guide** · [Studio](../STUDIO.md) · [v4.0.1 notes](../releases/4.0.1.md)
+[ArguLab](../../README.md) / **AI task guide** · [Studio](../STUDIO.md) · [v5.0.0 notes](../releases/5.0.0.md)
 
 # Which AI handles each task?
 
-**Release: v4.0.1**
+**Release: v5.0.0**
 
 A debate opponent and an interviewer use the same default text model with different instructions. Transcription uses a separate speech model. When you select **Listen**, the browser chooses an available voice.
 

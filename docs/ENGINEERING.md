@@ -1,16 +1,20 @@
-[ArguLab](../README.md) / Engineering · [Studio guide](STUDIO.md) · [Test evidence](releases/4.0.1.md)
+[ArguLab](../README.md) / Engineering · [Studio guide](STUDIO.md) · [Test evidence](releases/5.0.0.md)
 
 # How ArguLab runs a practice session
 
-**Release: v4.0.1**
+**Release: v5.0.0**
 
 A session has three jobs. The browser collects the user's response, an AI provider generates feedback, and the application saves enough state to resume the conversation. Studio changes where those jobs run.
+
+## The hosted dashboard
+
+The v5.0.0 browser interface uses the existing history and review records. A local calendar day determines which completed sessions appear on the line and in the matching history view. The interface can display cached practice while the account history refreshes. It distinguishes an empty account from a failed lookup.
 
 ## From hosted services to phone hosting
 
 ![Studio routes signed account requests and token-authorized model requests through a Cloudflare Worker to the Galaxy A51.](assets/request-paths.svg)
 
-| Layer | Original ArguLab · v3.0.3 | Studio · v4.0.1 |
+| Layer | Hosted ArguLab · v5.0.0 | Studio · v4.0.1 |
 | --- | --- | --- |
 | Web app | Netlify · React 19, TypeScript, Vite, TanStack Router | Separate Netlify site for invited members |
 | API | Fastify on Render | Cloudflare Worker, private tunnel, Fastify on Android through Termux |
@@ -56,6 +60,7 @@ The [AI guide](ai/README.md) covers role simulation, resource limits and retry b
 | [v3.0.3](releases/3.0.3.md) | 90 application, 35 browser and 4 release tests |
 | [v4.0.0](releases/4.0.0.md) | 90 application and 6 gateway tests, plus phone service and invited-account checks |
 | [v4.0.1](releases/4.0.1.md) | 92 application, 40 browser, 4 release and 13 gateway and recovery tests, plus a controlled tunnel interruption |
+| [v5.0.0](releases/5.0.0.md) | 92 application and 42 Chromium tests, plus restart, import, migration and query checks for the hosted app |
 
 The counts belong to different runs. They document functional checks and say nothing about maximum user capacity. A full Android restart remains a separate test.
 

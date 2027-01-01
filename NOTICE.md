@@ -1,12 +1,10 @@
 [ArguLab](README.md) / Publication notice
 
-<p align="center"><img src="assets/argulab-logo.png" width="88" alt="ArguLab brain and speech bubble logo" /></p>
-
 # What this repository publishes
 
-**Release: v4.0.1**
+**Release: v5.0.0**
 
-This repository brings together the product guide, project history, release notes and architecture illustrations for ArguLab and its invitation-only Studio pilot. The Studio guide also includes screenshots from a controlled outage and a separate simulated conversation.
+This repository brings together the product guide, project history, release notes and architecture illustrations for ArguLab and its invitation-only Studio pilot. The v5.0.0 screenshots show a local build with fictional sessions. The Studio guide includes screenshots from a controlled outage and a separate simulated conversation.
 
 | Public here | Kept private |
 | --- | --- |
@@ -18,4 +16,4 @@ No open-source software license is granted by this repository. Third-party produ
 
 Use the policies on the site you visit. The original app publishes its [terms](https://argulab.netlify.app/terms) and [privacy policy](https://argulab.netlify.app/privacy). The [Studio guide](docs/STUDIO.md) explains access and availability. Recorded test results describe specific checks and carry no uptime guarantee.
 
-[Practice guide](FEATURES.md) · [Privacy and accessibility](docs/PRIVACY_AND_ACCESSIBILITY.md) · [Release notes](docs/releases/4.0.1.md)
+[Practice guide](FEATURES.md) · [Privacy and accessibility](docs/PRIVACY_AND_ACCESSIBILITY.md) · [Release notes](docs/releases/5.0.0.md)

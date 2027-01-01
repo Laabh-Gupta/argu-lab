@@ -2,9 +2,9 @@
 
 # From one debate to a practice platform.
 
-**Release: v4.0.1**
+**Release: v5.0.0**
 
-![Milestones from the first MindForge debate to ArguLab Studio.](docs/assets/release-map.svg)
+![Milestones from the first MindForge debate through the Studio pilot and hosted Paper dashboard.](docs/assets/release-map.svg)
 
 The first prototype scored a debate transcript. By September, users could return to a saved session from another browser. In December the team asked a different question. Could a spare Android phone serve those same conversations and recover them after a network interruption?
 
@@ -26,6 +26,7 @@ The early references below identify private source commits. The [version record]
 | v3.0.3 — resource efficiency                 | 22 November 2026  | Neon migration, fewer autosaves and SQL reads, cursor history, bounded AI recovery and leaner CI.            |
 | [v4.0.0 · Studio](docs/releases/4.0.0.md) | 26 December 2026 | A Galaxy A51 hosts the API and PostgreSQL. |
 | [v4.0.1 · Recovery](docs/releases/4.0.1.md) | 28 December 2026 | A Cloudflare standby accepts saves and verifies recovery. |
+| [v5.0.0 · Paper](docs/releases/5.0.0.md) | 1 January 2027 | Returning learners see the conversation before their totals. |
 
 </details>
 
@@ -142,6 +143,12 @@ On 27 December the interface could load while the API returned HTTP 503. Manual 
 The standby began with a small copy of each member’s latest session. During an outage it kept every edited session until the phone acknowledged the changes. On 28 December a controlled tunnel pause exercised the full sequence. Two original sessions and two new ones reached PostgreSQL by 44 seconds from the start. The temporary login ended and the standby returned to a single latest session.
 
 [View the outage screenshots and limitations](docs/STUDIO.md#the-outage-drill) · [Read the v4.0.1 notes](docs/releases/4.0.1.md)
+
+## 12. v5.0.0 · Start with the conversation
+
+The hosted dashboard now opens with the unfinished topic and a way back into that room. A top bar separates starting a new session from finding an old one. Learners can open a day or week on the activity line to inspect the sessions that counted. The Paper theme is the default, with Light, Dark and System available.
+
+[See the dashboard and release notes](docs/releases/5.0.0.md)
 
 ## What stayed separate
 

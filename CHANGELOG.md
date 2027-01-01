@@ -2,11 +2,20 @@
 
 # ArguLab changelog
 
-**Release: v4.0.1**
+**Release: v5.0.0**
 
-![Selected ArguLab milestones in 2026.](docs/assets/release-map.svg)
+![Selected ArguLab milestones from August 2026 to January 2027.](docs/assets/release-map.svg)
 
-The v4 entries describe Studio, a separate invitation-only pilot. The original v3 service keeps its own accounts and release cycle. Payments remain unassigned to a release.
+The v4 entries describe Studio, a separate invitation-only pilot. The hosted app continues from v3.0.3 to v5.0.0 with its own accounts and release cycle. Payments remain unassigned to a release.
+
+## [5.0.0] — 2027-01-01
+
+- Made Paper the default for the hosted app. The theme button shows the current palette and keeps existing device preferences.
+- Moved Overview, Rooms, History and Progress into the top bar. The serif topic and Resume action lead the dashboard.
+- Added topic search, room and status filters, a labelled activity line and a daily goal editor. A chart point opens the sessions counted for that period.
+- Kept the existing data model, scoring rules and practice rooms. Studio remains a separate v4.0.1 pilot.
+
+[Release notes and screenshots](docs/releases/5.0.0.md)
 
 ## [4.0.1] — 2026-12-28
 
