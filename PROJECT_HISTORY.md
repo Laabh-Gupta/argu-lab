@@ -2,7 +2,7 @@
 
 # From one debate to a practice platform.
 
-**Release: v5.0.3**
+**Release: v5.0.4**
 
 ![Milestones from the first MindForge debate to arguLab web releases from GitHub.](docs/assets/release-map.svg)
 
@@ -30,6 +30,7 @@ The early references below identify private source commits. The [version record]
 | [v5.0.1 · AI roles](docs/releases/5.0.1.md) | 1 January 2027 | Separate models for practice and feedback. |
 | [v5.0.2 · Open signup](docs/releases/5.0.2.md) | 1 January 2027 | Email registration for adults while the phone is online. |
 | [v5.0.3 · Web releases](docs/releases/5.0.3.md) | 1 January 2027 | Netlify follows the private application’s `main` branch. |
+| [v5.0.4 · Google sign-in](docs/releases/5.0.4.md) | 1 January 2027 | Optional Google sign-in and linking for existing members. |
 
 </details>
 
@@ -166,5 +167,9 @@ The [registration form](docs/releases/5.0.2.md) stopped asking for an invitation
 ## 15. v5.0.3 · Web releases from GitHub
 
 The existing Netlify project began following the private application’s `main` branch. Only the web build goes to the site. The public guide keeps its own release history. When [v5.0.3](docs/releases/5.0.3.md) was prepared, both the dashboard and gateway still reported v5.0.2. The gateway continued to route requests to the Galaxy A51 with automatic backup.
+
+## 16. v5.0.4 · Google sign-in
+
+When Google sign-in is enabled, adults can register with Google or email without an invitation. Existing members can connect Google in Profile using their current email address. [Read the release notes](docs/releases/5.0.4.md).
 
 [Back to arguLab](README.md) · [All changes](CHANGELOG.md) · [Version record](VERSIONING.md)

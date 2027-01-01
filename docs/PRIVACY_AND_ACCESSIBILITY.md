@@ -1,13 +1,14 @@
-[arguLab](../README.md) / **Data and accessibility** · [Practice guide](../FEATURES.md) · [v5.0.3 notes](releases/5.0.3.md)
+[arguLab](../README.md) / **Data and accessibility** · [Practice guide](../FEATURES.md) · [v5.0.4 notes](releases/5.0.4.md)
 
 # Where your practice goes
 
-**Release: v5.0.3**
+**Release: v5.0.4**
 
 A recording, an unfinished draft and a submitted answer follow different paths. If you share a device, check what remains in that browser before you leave.
 
 | When you… | What happens |
 | --- | --- |
+| Sign in with Google | Google supplies your identity. The app keeps a Google account identifier and uses your name and email for registration. It discards Google tokens and your profile picture. |
 | Type a draft | The browser can store unfinished text locally. Another person using the same browser profile may find it. |
 | Record or play back audio | The recording stays in the tab unless you download it or choose **Transcribe**. |
 | Choose **Transcribe** | The service forwards the recording to Groq. arguLab processes the upload in memory and returns editable text. You decide when to send it. |

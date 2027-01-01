@@ -2,7 +2,7 @@
 
 # How arguLab runs a practice session
 
-**Release: v5.0.3**
+**Release: v5.0.4**
 
 The browser collects an answer, Groq generates a response and the phone saves completed turns. When the phone disconnects, a Cloudflare Worker can keep the practice going.
 
@@ -73,6 +73,7 @@ The [AI guide](ai/README.md) covers role simulation, resource limits and retry b
 | [v5.0.1](releases/5.0.1.md) | 106 application tests, 16 Worker and gateway tests, 47 Chromium workflows and 4 release checks. The simulated outage covers both model roles. |
 | [v5.0.2](releases/5.0.2.md) | 106 application tests, 17 phone, gateway and recovery tests and 47 Chromium workflows. The team checked open signup and sign-in with a temporary account. |
 | [v5.0.3](releases/5.0.3.md) | 106 application tests, 47 Chromium workflows, 17 phone and gateway tests and four release checks. Desktop and mobile checks distinguished the staged v5.0.3 site from the live v5.0.2 dashboard. |
+| [v5.0.4](releases/5.0.4.md) | Simulated Google registration, sign-in and linking, consent checks, cancellation and standby login continuity. |
 
 The counts belong to different runs. They document functional checks and say nothing about maximum user capacity. A full Android restart remains a separate test.
 

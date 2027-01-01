@@ -1,8 +1,8 @@
-[arguLab](README.md) / **Practice guide** · [Phone + cloud](docs/STUDIO.md) · [v5.0.3 notes](docs/releases/5.0.3.md)
+[arguLab](README.md) / **Practice guide** · [Phone + cloud](docs/STUDIO.md) · [v5.0.4 notes](docs/releases/5.0.4.md)
 
 # Choose a conversation to practice
 
-**Release: v5.0.3**
+**Release: v5.0.4**
 
 Pick a room by the skill you want to repeat. Try the same topic in two rooms to see how your approach changes when you have to defend a proposal, negotiate its cost or explain it to an audience.
 

@@ -1,14 +1,14 @@
-[arguLab](../README.md) / Phone + cloud · [Engineering](ENGINEERING.md) · [Release notes](releases/5.0.3.md)
+[arguLab](../README.md) / Phone + cloud · [Engineering](ENGINEERING.md) · [Release notes](releases/5.0.4.md)
 
 # A practice server in a Galaxy A51
 
-**Release: v5.0.3**
+**Release: v5.0.4**
 
 ![arguLab runs on a Samsung Galaxy A51 with Android 13, eight ARM64 cores and 8 GB of shared memory.](assets/studio.svg)
 
 [Open arguLab ↗](https://argulab.netlify.app) · [Service status](https://argulab.netlify.app/api/health) · [AI task guide](ai/README.md)
 
-**[Signup is open](https://argulab.netlify.app/signup)** while the phone is online. Confirm you’re 18 or older and accept the [Terms](https://argulab.netlify.app/terms).
+**[Signup is open](https://argulab.netlify.app/signup)** while the phone is online. Confirm you’re 18 or older and accept the [Terms](https://argulab.netlify.app/terms). Google sign-in needs the phone. While it is offline, use an existing browser session or sign in with an existing email and password.
 
 The Galaxy A51 runs Node.js, Fastify and PostgreSQL inside Termux. You can practice from a laptop or another phone. The development laptop can be switched off. Groq runs GPT-OSS 20B for practice and 120B for reviews, whether the phone or the backup serves the request.
 

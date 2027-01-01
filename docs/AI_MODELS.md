@@ -2,7 +2,7 @@
 
 # Which AI models does arguLab use, and why?
 
-**Release: v5.0.3**
+**Release: v5.0.4**
 
 In Group Discussion, **GPT-OSS 20B** plays the moderator and participants. **GPT-OSS 120B** reviews how you contributed. If you record an answer, **Whisper** can turn it into a draft for you to edit before sending.
 

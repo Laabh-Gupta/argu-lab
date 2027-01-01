@@ -1,8 +1,8 @@
-[arguLab](../../README.md) / **AI task guide** · [Phone + cloud](../STUDIO.md) · [v5.0.3 notes](../releases/5.0.3.md)
+[arguLab](../../README.md) / **AI task guide** · [Phone + cloud](../STUDIO.md) · [v5.0.4 notes](../releases/5.0.4.md)
 
 # Which AI handles each task?
 
-**Release: v5.0.3**
+**Release: v5.0.4**
 
 **GPT-OSS 20B** handles conversations and generates exercises. **GPT-OSS 120B** reviews performance, scores the learner and explains exchanges. Groq hosts both models and Whisper. The browser handles read-aloud.
 

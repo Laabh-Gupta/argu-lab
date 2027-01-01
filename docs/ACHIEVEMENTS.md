@@ -2,7 +2,7 @@
 
 # How to earn all nine achievements
 
-**Release: v5.0.3**
+**Release: v5.0.4**
 
 Open the **account menu → Achievements** or follow the link from **Progress**. The [Achievements page](https://argulab.netlify.app/achievements) shows your level, XP and how many milestones you’ve unlocked. Each locked card shows how close you are to its target.
 

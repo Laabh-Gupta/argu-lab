@@ -2,11 +2,18 @@
 
 # arguLab changelog
 
-**Release: v5.0.3**
+**Release: v5.0.4**
 
 ![arguLab milestones through January 2027.](docs/assets/release-map.svg)
 
 [arguLab](https://argulab.netlify.app) is the only live app. The previous hosted deployment is retired. Older entries describe the systems and names in use at the time. Payments remain unassigned to a release.
+
+## [5.0.4] — 2027-01-01
+
+- Added Google sign-in, registration and explicit same-email linking from Profile. New accounts require age and Terms confirmation.
+- Kept existing history for linked accounts. During an outage, new Google sign-ins wait for the phone while email sign-in and active sessions can use automatic backup.
+
+[Release notes](docs/releases/5.0.4.md)
 
 ## [5.0.3] — 2027-01-01
 
