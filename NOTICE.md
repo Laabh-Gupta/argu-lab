@@ -2,7 +2,7 @@
 
 # What this repository publishes
 
-**Release: v5.0.1**
+**Release: v5.0.3**
 
 This repository contains the guides, product history, version records and illustrations for arguLab. The Paper screenshots use fictional sessions. Earlier images may show the former name or a simulated outage.
 
@@ -14,6 +14,6 @@ The [version tags](VERSIONING.md) identify snapshots of these materials. The app
 
 No open-source software license is granted by this repository. Third-party products, fonts and icons retain their respective rights and license terms. The [licenses page](https://argulab.netlify.app/licenses) lists deployed notices.
 
-Read the [terms](https://argulab.netlify.app/terms) and [privacy policy](https://argulab.netlify.app/privacy) on the invite-only site. The [phone guide](docs/STUDIO.md) covers sign-in, outages and recovery. Test results describe the recorded build and conditions.
+Read the [terms](https://argulab.netlify.app/terms) and [privacy policy](https://argulab.netlify.app/privacy) on the [arguLab site](https://argulab.netlify.app). The [phone guide](docs/STUDIO.md) covers sign-in, outages and recovery. Test results describe the recorded build and conditions.
 
-[Practice guide](FEATURES.md) · [Privacy and accessibility](docs/PRIVACY_AND_ACCESSIBILITY.md) · [Release notes](docs/releases/5.0.1.md)
+[Practice guide](FEATURES.md) · [Privacy and accessibility](docs/PRIVACY_AND_ACCESSIBILITY.md) · [Release notes](docs/releases/5.0.3.md)

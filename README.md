@@ -1,4 +1,4 @@
-![arguLab v5.0.1, nine practice rooms and fifteen review dimensions.](docs/assets/cover.svg)
+![arguLab v5.0.3, nine practice rooms and fifteen review dimensions.](docs/assets/cover.svg)
 
 <p align="center">
   <a href="https://argulab.netlify.app"><strong>Open arguLab ↗</strong></a> &nbsp; · &nbsp;
@@ -9,15 +9,17 @@
 
 # arguLab
 
-**Release: v5.0.1** · [Release notes](docs/releases/5.0.1.md) · [AI models and why we use them](docs/AI_MODELS.md) · [AI tasks and limits](docs/ai/README.md) · [Achievements and XP](docs/ACHIEVEMENTS.md)
+**Release: v5.0.3** · [Release notes](docs/releases/5.0.3.md) · [AI models and why we use them](docs/AI_MODELS.md) · [AI tasks and limits](docs/ai/README.md) · [Achievements and XP](docs/ACHIEVEMENTS.md)
 
 Practice a difficult conversation before you have to have it. Defend a position, face a follow-up question or explain a decision to a simulated audience. Review which claims needed evidence, then try the same scenario again.
 
-**Access is by invitation for adults.** [arguLab](https://argulab.netlify.app) runs on a Galaxy A51 with a Cloudflare backup. Existing members can use their phone app account. The former Render and Neon service has retired.
+**[Create an account](https://argulab.netlify.app/signup)** with your display name, email address and password. Confirm you’re 18 or older and accept the [Terms](https://argulab.netlify.app/terms). Signup is open without an invitation code while the phone server is online.
 
 **Try one topic three ways.** Should a city make public transport free? Defend the idea in Debate Arena, negotiate a budget with a stakeholder, then explain the final decision at a town hall. [Explore all nine practice modes →](FEATURES.md)
 
-**New in v5.0.1** · GPT-OSS 20B handles the conversation and creates exercises. GPT-OSS 120B reviews your answers and scores all 15 dimensions. Both run on Groq. Transcription still uses Whisper, and you can keep practising without supplying a key. [See which model handles each task](docs/ai/README.md).
+**Practice and review** · GPT-OSS 20B handles the conversation and creates exercises. GPT-OSS 120B reviews your answers and scores all 15 dimensions. Both run on Groq. Transcription still uses Whisper, and you can keep practising without supplying a key. [See which model handles each task](docs/ai/README.md).
+
+**Which version am I using?** [v5.0.3](docs/releases/5.0.3.md) records how the website gets updates. The guide, website and gateway can have different versions. Check the dashboard footer for your web build and [service status](https://argulab.netlify.app/api/health) for the gateway version and serving mode. At the release check both the dashboard and gateway showed v5.0.2.
 
 ## Pick up your last conversation
 
@@ -37,15 +39,17 @@ A Samsung Galaxy A51 runs the API and keeps the full practice history. If the co
 
 During one controlled tunnel interruption, arguLab confirmed backup in **about 2 seconds**. By **44 seconds** from the start, the phone held all four test conversations. The phone stayed powered on. [See the screenshots and what the drill measured →](docs/STUDIO.md#the-outage-drill)
 
-| Version | Where a saved practice goes |
+| Version | What changed |
 | --- | --- |
 | [v3.0.3 · Original app](docs/releases/3.0.3.md) | The retired service stored account history in Neon PostgreSQL through a Render API. |
 | [v4.0.0 · Phone server](docs/releases/4.0.0.md) | arguLab routes requests through Cloudflare to Fastify and PostgreSQL on the Galaxy A51. |
 | [v4.0.1 · Automatic fallback](docs/releases/4.0.1.md) | An encrypted standby keeps the latest session per member and collects changes during an outage. |
 | [v5.0.0 · Paper](docs/releases/5.0.0.md) | The dashboard puts unfinished sessions first and links the activity line to saved practice. |
 | [v5.0.1 · AI roles](docs/releases/5.0.1.md) | The phone and cloud backup use the same Groq models for the same tasks. |
+| [v5.0.2 · Open signup](docs/releases/5.0.2.md) | Adults can create an email account without an invitation code. |
+| [v5.0.3 · Web releases](docs/releases/5.0.3.md) | Netlify can build the website from the application’s production branch. The phone and gateway update separately. |
 
-**Returning after the move?** The invite-only app formerly called **Studio** now uses [argulab.netlify.app](https://argulab.netlify.app). Sign in again if needed. Your saved phone account history stays on the phone. Drafts kept only in the browser belong to their original site. The move does not import accounts from the retired service.
+**Returning after the move?** The app formerly called **Studio** now uses [argulab.netlify.app](https://argulab.netlify.app). Sign in again if needed. Your saved phone account history stays on the phone. Drafts kept only in the browser belong to their original site. The move does not import accounts from the retired service.
 
 ## From a first attempt to a better answer
 

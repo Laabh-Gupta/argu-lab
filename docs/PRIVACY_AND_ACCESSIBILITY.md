@@ -1,8 +1,8 @@
-[arguLab](../README.md) / **Data and accessibility** · [Practice guide](../FEATURES.md) · [v5.0.1 notes](releases/5.0.1.md)
+[arguLab](../README.md) / **Data and accessibility** · [Practice guide](../FEATURES.md) · [v5.0.3 notes](releases/5.0.3.md)
 
 # Where your practice goes
 
-**Release: v5.0.1**
+**Release: v5.0.3**
 
 A recording, an unfinished draft and a submitted answer follow different paths. If you share a device, check what remains in that browser before you leave.
 
@@ -17,7 +17,7 @@ A recording, an unfinished draft and a submitted answer follow different paths. 
 
 ## Where practice data goes
 
-[arguLab](STUDIO.md) is invitation-only. Netlify serves the interface, Cloudflare routes requests and a Samsung Galaxy A51 runs the primary API and PostgreSQL database. The phone opens an outbound tunnel. Its database accepts local connections through a private socket.
+Netlify serves the [arguLab interface](STUDIO.md), Cloudflare routes requests and a Samsung Galaxy A51 runs the primary API and PostgreSQL database. The phone opens an outbound tunnel. Its database accepts local connections through a private socket.
 
 ![arguLab sends sign-in and save requests through Netlify. AI requests reach the Worker directly with a short-lived token. The primary API and PostgreSQL run on the phone.](assets/request-paths.svg)
 
@@ -40,14 +40,14 @@ The backup covers interruptions to the phone connection. It cannot restore an en
 
 ## Account controls
 
-- **Eligibility.** arguLab is for adults aged 18 or older. You confirm age and accept the terms separately. The app uses self-declaration and does not ask for an identity document or date of birth.
+- **Eligibility.** arguLab is for adults aged 18 or older. You confirm your age and accept the current [Terms](https://argulab.netlify.app/terms) when you register. The app uses self-declaration and does not ask for an identity document or date of birth.
 - **Your copy.** In **Settings → Your data**, export account and practice records before clearing history or deleting your account. Keep local downloads in a private place.
 - **Deletion.** Email accounts require the current password. Google-only accounts require a recent sign-in where that provider is enabled. Deletion removes active account records and revokes sessions. Downloads, other devices and provider logs or backups have separate retention.
 - **Shared devices.** Wait for pending saves to finish, sign out and remove local copies you no longer need. Clearing site data too early can erase unsent work.
 
 ## Services and storage
 
-Better Auth runs inside the application backend. New members use an email address and an invitation. The app uses essential cookies and browser storage. It does not use advertising, marketing analytics or session replay.
+Better Auth runs inside the application backend. While the phone is online, new members can [register](https://argulab.netlify.app/signup) with a display name, email address and password. No invitation code is required. The app uses essential cookies and browser storage. It does not use advertising, marketing analytics or session replay.
 
 Netlify, Cloudflare and other providers receive connection metadata where they handle requests. Processing can occur outside your country. The interface bundles its components and icons and serves DM Sans and Space Grotesk with the app.
 

@@ -1,8 +1,8 @@
-[arguLab](../README.md) / Engineering · [Phone guide](STUDIO.md) · [Test evidence](releases/5.0.1.md)
+[arguLab](../README.md) / Engineering · [Phone guide](STUDIO.md) · [Test evidence](#recorded-verification)
 
 # How arguLab runs a practice session
 
-**Release: v5.0.1**
+**Release: v5.0.3**
 
 The browser collects an answer, Groq generates a response and the phone saves completed turns. When the phone disconnects, a Cloudflare Worker can keep the practice going.
 
@@ -18,12 +18,18 @@ The v5.0.0 browser interface uses the existing history and review records. A loc
 | --- | --- |
 | Web app | Netlify serves the React, TypeScript and Vite app with TanStack Router. |
 | API | A Cloudflare Worker routes requests through a private tunnel to Fastify on Android. |
-| Authentication | Invited registration, account sign-in and short-lived practice tokens. |
+| Authentication | Email registration for adults who accept the Terms, account sign-in and short-lived practice tokens. |
 | Full history | PostgreSQL runs on the Galaxy A51 through a local socket. |
 | AI | The phone and backup share Groq task selection, validation and output handling. |
 | Outage | An encrypted standby retains the latest saved session and queues new changes. |
 
 The frontend, backend and shared TypeScript contracts have distinct responsibilities. The browser requests a practice token through the account route. Streaming uses that short-lived token on a separate route. Server-side handlers enforce quotas, validate inputs and check record ownership.
+
+## How a web update reaches the site
+
+Netlify tracks the application’s `main` branch on GitHub. A successful production deployment publishes only the built website. Changes to this public guide do not deploy the app. Netlify continues to sign account requests, and the gateway and Galaxy A51 have separate release steps.
+
+Check the dashboard footer for the browser build and [service status](https://argulab.netlify.app/api/health) for the gateway version and mode. A source tag can be newer than either. [Read the v5.0.3 release record](releases/5.0.3.md).
 
 ## One writer during recovery
 
@@ -65,6 +71,8 @@ The [AI guide](ai/README.md) covers role simulation, resource limits and retry b
 | [v4.0.1](releases/4.0.1.md) | 92 application, 40 browser, 4 release and 13 gateway and recovery tests, plus a controlled tunnel interruption |
 | [v5.0.0](releases/5.0.0.md) | 92 application and 42 Chromium tests, plus restart, import, migration and query checks for the hosted app |
 | [v5.0.1](releases/5.0.1.md) | 106 application tests, 16 Worker and gateway tests, 47 Chromium workflows and 4 release checks. The simulated outage covers both model roles. |
+| [v5.0.2](releases/5.0.2.md) | 106 application tests, 17 phone, gateway and recovery tests and 47 Chromium workflows. The team checked open signup and sign-in with a temporary account. |
+| [v5.0.3](releases/5.0.3.md) | 106 application tests, 47 Chromium workflows, 17 phone and gateway tests and four release checks. Desktop and mobile checks distinguished the staged v5.0.3 site from the live v5.0.2 dashboard. |
 
 The counts belong to different runs. They document functional checks and say nothing about maximum user capacity. A full Android restart remains a separate test.
 

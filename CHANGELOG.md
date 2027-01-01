@@ -2,11 +2,26 @@
 
 # arguLab changelog
 
-**Release: v5.0.1**
+**Release: v5.0.3**
 
-![Selected ArguLab milestones from August 2026 to January 2027.](docs/assets/release-map.svg)
+![arguLab milestones through January 2027.](docs/assets/release-map.svg)
 
-[arguLab](https://argulab.netlify.app) runs on the phone and cloud architecture introduced as Studio in v4. Older entries describe systems and names in use at the time.
+[arguLab](https://argulab.netlify.app) is the only live app. The previous hosted deployment is retired. Older entries describe the systems and names in use at the time. Payments remain unassigned to a release.
+
+## [5.0.3] — 2027-01-01
+
+- Connected the existing Netlify site to the private application’s `main` branch through the GitHub App. Only the built web interface is published. Account requests still use the signed proxy.
+- Recorded the source and guide release separately from the live builds. The dashboard and gateway both showed v5.0.2 at the release check. The phone was serving requests with automatic backup.
+- Added the [v5.0.2 signup notes](docs/releases/5.0.2.md) to the public guide.
+
+[Release notes and version checks](docs/releases/5.0.3.md)
+
+## [5.0.2] — 2027-01-01
+
+- Opened [email signup](https://argulab.netlify.app/signup) to adults while the phone is online. Removed the invitation code from the form, gateway and account API.
+- Kept age and Terms confirmation, existing accounts, practice limits and temporary sign-in during outages.
+
+[Release notes](docs/releases/5.0.2.md)
 
 ## [5.0.1] — 2027-01-01
 
@@ -20,12 +35,10 @@
 
 ## [5.0.0] — 2027-01-01
 
-- Made Paper the default and added the same dashboard to the phone app. The theme control keeps each device’s preferences.
-- Moved Overview, Rooms, History and Progress into the top bar. The serif topic and Resume action lead the dashboard.
-- Added topic search, room and status filters, a labelled activity line and a daily goal editor. A chart point opens the sessions counted for that period.
-- Kept the existing data model, scoring rules and practice rooms. The phone app retained its own accounts and backup service.
-
-[Release notes and screenshots](docs/releases/5.0.0.md)
+- [arguLab v5.0.0](docs/releases/5.0.0.md) opens with the current session and a serif topic. The top bar includes room search, history, progress and a theme button that displays the current palette.
+- Paper is the default. Light, Dark and System are available. The activity line links each day or week to the matching practice history.
+- The dashboard added room and status filters and a daily goal editor. Each device kept its theme preference. The phone app kept its own accounts and backup service. The data model, scoring rules and practice rooms stayed the same. [Release notes and screenshots](docs/releases/5.0.0.md)
+- The web release keeps invitation-only registration, local drafts, queued replies and the signed phone and cloud connection. The phone API has its own deployment version.
 
 ## [4.0.1] — 2026-12-28
 

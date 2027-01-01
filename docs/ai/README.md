@@ -1,8 +1,8 @@
-[arguLab](../../README.md) / **AI task guide** · [Phone + cloud](../STUDIO.md) · [v5.0.1 notes](../releases/5.0.1.md)
+[arguLab](../../README.md) / **AI task guide** · [Phone + cloud](../STUDIO.md) · [v5.0.3 notes](../releases/5.0.3.md)
 
 # Which AI handles each task?
 
-**Release: v5.0.1**
+**Release: v5.0.3**
 
 **GPT-OSS 20B** handles conversations and generates exercises. **GPT-OSS 120B** reviews performance, scores the learner and explains exchanges. Groq hosts both models and Whisper. The browser handles read-aloud.
 
@@ -34,7 +34,7 @@ flowchart TD
 | Explicit transcription | `whisper-large-v3-turbo` | An editable draft. Check names and numbers before sending it. |
 | Read-aloud | Browser speech synthesis | An available device or browser voice reads the reply. |
 
-The task determines the model. For example, both the Observer exercise and its review require validated JSON, but only the review assesses the learner. Model selection and credential lookup happen independently on the server. arguLab supplies the key in v5.0.1. Learners do not need a Groq account.
+The task determines the model. For example, both the Observer exercise and its review require validated JSON, but only the review assesses the learner. Model selection and credential lookup happen independently on the server. arguLab supplies the key. Learners do not need a Groq account.
 
 ## How the phone and backup choose a credential
 

@@ -2,9 +2,9 @@
 
 # From one debate to a practice platform.
 
-**Release: v5.0.1**
+**Release: v5.0.3**
 
-![The first MindForge debate, the Studio pilot, automatic recovery and the Paper dashboard.](docs/assets/release-map.svg)
+![Milestones from the first MindForge debate to arguLab web releases from GitHub.](docs/assets/release-map.svg)
 
 The first prototype scored a debate transcript. By September, users could return to a saved session from another browser. In December the team asked a different question. Could a spare Android phone serve those same conversations and recover them after a network interruption?
 
@@ -26,8 +26,10 @@ The early references below identify private source commits. The [version record]
 | v3.0.3 — resource efficiency                 | 22 November 2026  | Neon migration, fewer autosaves and SQL reads, cursor history, bounded AI recovery and leaner CI.            |
 | [v4.0.0 · Studio](docs/releases/4.0.0.md) | 26 December 2026 | A Galaxy A51 hosts the API and PostgreSQL. |
 | [v4.0.1 · Recovery](docs/releases/4.0.1.md) | 28 December 2026 | A Cloudflare standby accepts saves and verifies recovery. |
-| [v5.0.0 · Paper](docs/releases/5.0.0.md) | 1 January 2027 | Returning learners see the conversation before their totals. |
+| [v5.0.0 · Studio dashboard](docs/releases/5.0.0.md) | 1 January 2027 | Session-first overview, top bar, Paper theme and activity history. |
 | [v5.0.1 · AI roles](docs/releases/5.0.1.md) | 1 January 2027 | Separate models for practice and feedback. |
+| [v5.0.2 · Open signup](docs/releases/5.0.2.md) | 1 January 2027 | Email registration for adults while the phone is online. |
+| [v5.0.3 · Web releases](docs/releases/5.0.3.md) | 1 January 2027 | Netlify follows the private application’s `main` branch. |
 
 </details>
 
@@ -145,18 +147,24 @@ The standby began with a small copy of each member’s latest session. During an
 
 [View the outage screenshots and limitations](docs/STUDIO.md#the-outage-drill) · [Read the v4.0.1 notes](docs/releases/4.0.1.md)
 
-## 12. v5.0.0 · Start with the conversation
+## 12. v5.0.0 · Return to the conversation
 
-Paper put the unfinished topic and a way back into that room at the top of the dashboard. A top bar separated starting a new session from finding an old one. Learners could open a day or week on the activity line to inspect the sessions that counted. The phone app received the same dashboard.
+Studio became the primary project. The [updated dashboard](docs/releases/5.0.0.md) places the latest unfinished conversation above the activity line and recent history on mobile. Its top bar leaves space for connection updates during recovery. Learners can open a day or week on the activity line to inspect the sessions that counted.
 
-[See the dashboard and release notes](docs/releases/5.0.0.md)
+## One live app
+
+On 1 January 2027, Studio became [arguLab](https://argulab.netlify.app). The original Netlify deployment and Render API were taken offline. The phone kept its accounts, saved practices and automatic Cloudflare backup. The previous Neon database remained separate. No legacy accounts were imported.
 
 ## 13. v5.0.1 · Two tasks, two models
 
 In Observer Mode a learner reads a simulated discussion, then answers questions about the participants. Groq’s GPT-OSS 20B generates the discussion and GPT-OSS 120B assesses the learner’s analysis. The same division applies to live conversation and final review. Both the phone and the backup select the model by task. [Read the release notes](docs/releases/5.0.1.md).
 
-## One app at the original address
+## 14. v5.0.2 · Open email signup
 
-The phone and cloud project formerly called Studio became [arguLab](https://argulab.netlify.app). Its Galaxy A51 keeps the full account history and Cloudflare handles temporary outages. The Render and Neon deployment was retired. The domain change did not merge the two databases. Application source and operational settings stay private.
+The [registration form](docs/releases/5.0.2.md) stopped asking for an invitation code. Adults can create an account while the phone is online after confirming their age and accepting the Terms.
+
+## 15. v5.0.3 · Web releases from GitHub
+
+The existing Netlify project began following the private application’s `main` branch. Only the web build goes to the site. The public guide keeps its own release history. When [v5.0.3](docs/releases/5.0.3.md) was prepared, both the dashboard and gateway still reported v5.0.2. The gateway continued to route requests to the Galaxy A51 with automatic backup.
 
 [Back to arguLab](README.md) · [All changes](CHANGELOG.md) · [Version record](VERSIONING.md)

@@ -1,8 +1,8 @@
-[arguLab](README.md) / **Practice guide** · [Phone + cloud](docs/STUDIO.md) · [v5.0.1 notes](docs/releases/5.0.1.md)
+[arguLab](README.md) / **Practice guide** · [Phone + cloud](docs/STUDIO.md) · [v5.0.3 notes](docs/releases/5.0.3.md)
 
 # Choose a conversation to practice
 
-**Release: v5.0.1**
+**Release: v5.0.3**
 
 Pick a room by the skill you want to repeat. Try the same topic in two rooms to see how your approach changes when you have to defend a proposal, negotiate its cost or explain it to an audience.
 
@@ -51,7 +51,7 @@ Scores describe submitted text. They cannot assess pronunciation or predict an e
 
 ## Where to sign in
 
-[Sign in to arguLab](https://argulab.netlify.app) with the email account you use for the phone app. New members need an invitation. Only signed-in adults can use AI practice.
+[Sign in to arguLab](https://argulab.netlify.app) with the email account you use for the phone app. To [create an account](https://argulab.netlify.app/signup), enter a display name, email address and password, confirm you’re 18 or older and accept the [Terms](https://argulab.netlify.app/terms). You can sign up without a code while the phone is online. Only signed-in adults can use AI practice.
 
 A Galaxy A51 runs the API and stores account history in PostgreSQL. Signing in on a second device retrieves saved work from the same account. Drafts saved only in one browser can stay on that device. An account from the retired service is separate.
 
