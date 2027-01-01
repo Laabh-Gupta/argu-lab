@@ -1,8 +1,8 @@
-[arguLab](../README.md) / **Data and accessibility** · [Practice guide](../FEATURES.md) · [v5.0.4 notes](releases/5.0.4.md)
+[arguLab](../README.md) / **Data and accessibility** · [Practice guide](../FEATURES.md) · [v5.0.5 notes](releases/5.0.5.md)
 
 # Where your practice goes
 
-**Release: v5.0.4**
+**Release: v5.0.5**
 
 A recording, an unfinished draft and a submitted answer follow different paths. If you share a device, check what remains in that browser before you leave.
 
@@ -12,7 +12,7 @@ A recording, an unfinished draft and a submitted answer follow different paths. 
 | Type a draft | The browser can store unfinished text locally. Another person using the same browser profile may find it. |
 | Record or play back audio | The recording stays in the tab unless you download it or choose **Transcribe**. |
 | Choose **Transcribe** | The service forwards the recording to Groq. arguLab processes the upload in memory and returns editable text. You decide when to send it. |
-| Ask for a reply or review | Groq receives the context needed for the task. GPT-OSS 20B handles practice. GPT-OSS 120B handles assessment. Both servers supply their own configured credentials. Avoid sensitive personal information in prompts and recordings. |
+| Ask for a reply or review | Groq receives the context needed for the task. GPT-OSS 20B handles practice. GPT-OSS 120B handles assessment. The active server uses the personal key connected in this browser or shared access if none is connected. Avoid sensitive personal information in prompts and recordings. |
 | Choose **Listen** | Your browser or operating system selects a voice. Some voices process text remotely. |
 | Join the leaderboard | Other people can see your display name and aggregate totals. Your email and transcripts stay out of the listing. |
 
@@ -23,6 +23,12 @@ Netlify serves the [arguLab interface](STUDIO.md), Cloudflare routes requests an
 ![arguLab sends sign-in and save requests through Netlify. AI requests reach the Worker directly with a short-lived token. The primary API and PostgreSQL run on the phone.](assets/request-paths.svg)
 
 The former Render and Neon deployment has retired. Using its old web address for the phone app does not transfer old accounts or history. Drafts in browser storage belong to the site and device where you created them. Review local data carefully on a shared device.
+
+## Optional Groq key
+
+The form sends your key over HTTPS through the signed account service so arguLab can check Groq's model list. The browser keeps an encrypted, HttpOnly cookie for this account for up to 30 days. The active server uses the key in memory to contact Groq. It stays out of account records, cloud recovery data, practice history and exports. The app remembers a dismissed setup prompt separately.
+
+Use a trusted device. Someone with your signed-in browser can use your Groq quota. Remove the key, sign out or delete your account to clear the cookie on this browser. Existing short-lived access may last up to five minutes. Delete a compromised key in [Groq Console](https://console.groq.com/keys) and create a replacement. Use a new key on each device if you want to revoke them separately.
 
 ## What the fallback keeps
 

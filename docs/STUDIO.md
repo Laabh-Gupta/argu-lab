@@ -1,8 +1,8 @@
-[arguLab](../README.md) / Phone + cloud · [Engineering](ENGINEERING.md) · [Release notes](releases/5.0.4.md)
+[arguLab](../README.md) / Phone + cloud · [Engineering](ENGINEERING.md) · [Release notes](releases/5.0.5.md)
 
 # A practice server in a Galaxy A51
 
-**Release: v5.0.4**
+**Release: v5.0.5**
 
 ![arguLab runs on a Samsung Galaxy A51 with Android 13, eight ARM64 cores and 8 GB of shared memory.](assets/studio.svg)
 
@@ -24,6 +24,10 @@ Imagine you are debating free public transport. You submit a claim, get a questi
 
 The phone opens the tunnel outbound. The database and management services have no public routes. The phone still depends on power, Wi-Fi and Android keeping its services running.
 
+## Personal Groq keys
+
+The [API keys page](../FEATURES.md#using-your-own-groq-key) works on the phone and on automatic backup. A signed-in browser keeps the encrypted key locally and uses a separate short-lived token for text practice. When the serving side changes, the browser requests fresh access. The saved key stays out of the recovery queue. Transcription still uses the app’s speech configuration.
+
 ## What if the phone goes offline?
 
 ![After two failed checks the backup takes writes. Two successful checks begin recovery. The phone resumes writing after it confirms the saved changes.](assets/fallback.svg)
@@ -34,7 +38,7 @@ On a normal day, the phone keeps the entire history. A Cloudflare Durable Object
 | --- | --- |
 | `phone` | Use full account history, practice and account controls. |
 | `backup` | Resume the latest saved session or start another one. Previously cached sessions may still be visible on this device. |
-| `limited` | Sign in and read saved work. AI is unavailable on this backup. Keep your draft for later. |
+| `limited` | Sign in and read saved work. A personal key enables text practice. Shared AI and transcription wait for the phone. |
 | `recovering` | Keep working. The backup still accepts saves while the phone confirms them. |
 | `degraded` | The phone is serving requests. arguLab needs to refresh its backup copy. |
 | No response or HTTP 503 | Keep the tab and its site data. A local draft or unconfirmed turn may be the only copy. |

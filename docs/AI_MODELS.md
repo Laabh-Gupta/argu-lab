@@ -2,11 +2,15 @@
 
 # Which AI models does arguLab use, and why?
 
-**Release: v5.0.4**
+**Release: v5.0.5**
 
 In Group Discussion, **GPT-OSS 20B** plays the moderator and participants. **GPT-OSS 120B** reviews how you contributed. If you record an answer, **Whisper** can turn it into a draft for you to edit before sending.
 
 Groq runs all three models. The Galaxy A51 handles requests and saves your history. When the phone goes offline, the Cloudflare backup uses the same models if backup AI is available. You don’t need a Groq account.
+
+## Whose key is used?
+
+You can keep shared access or connect one Groq key for text practice and reviews in **Account menu → API keys**. The active server checks Groq’s model list and chooses the model for each task. Whisper keeps using arguLab’s speech configuration. [Follow the setup steps](../FEATURES.md#using-your-own-groq-key).
 
 ## The three models
 

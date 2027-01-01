@@ -2,11 +2,20 @@
 
 # arguLab changelog
 
-**Release: v5.0.4**
+**Release: v5.0.5**
 
 ![arguLab milestones through January 2027.](docs/assets/release-map.svg)
 
 [arguLab](https://argulab.netlify.app) is the only live app. The previous hosted deployment is retired. Older entries describe the systems and names in use at the time. Payments remain unassigned to a release.
+
+## [5.0.5] — 2027-01-01
+
+- Added a dismissible prompt and a guided **API keys** page in the profile menu and Settings.
+- One personal Groq key covers chat and review on the phone and cloud backup. Model assignments and Whisper transcription stay the same.
+- Added model checks, masked entry, replacement and removal. The encrypted cookie is specific to this browser and account. Sign-out clears it. Open tabs refresh their practice access after changes.
+- Kept keys out of saved sessions, exports and recovery data. A provider rejection never falls back to the shared key.
+
+[Release notes and web availability](docs/releases/5.0.5.md)
 
 ## [5.0.4] — 2027-01-01
 

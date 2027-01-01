@@ -2,7 +2,7 @@
 
 # From one debate to a practice platform.
 
-**Release: v5.0.4**
+**Release: v5.0.5**
 
 ![Milestones from the first MindForge debate to arguLab web releases from GitHub.](docs/assets/release-map.svg)
 
@@ -31,6 +31,7 @@ The early references below identify private source commits. The [version record]
 | [v5.0.2 · Open signup](docs/releases/5.0.2.md) | 1 January 2027 | Email registration for adults while the phone is online. |
 | [v5.0.3 · Web releases](docs/releases/5.0.3.md) | 1 January 2027 | Netlify follows the private application’s `main` branch. |
 | [v5.0.4 · Google sign-in](docs/releases/5.0.4.md) | 1 January 2027 | Optional Google sign-in and linking for existing members. |
+| [v5.0.5 · Personal Groq keys](docs/releases/5.0.5.md) | 1 January 2027 | Optional browser-specific Groq credentials for text practice on the phone and backup. |
 
 </details>
 
@@ -171,5 +172,9 @@ The existing Netlify project began following the private application’s `main` 
 ## 16. v5.0.4 · Google sign-in
 
 When Google sign-in is enabled, adults can register with Google or email without an invitation. Existing members can connect Google in Profile using their current email address. [Read the release notes](docs/releases/5.0.4.md).
+
+## 17. v5.0.5 · A personal Groq quota
+
+The model split in v5.0.1 let arguLab choose a model independently of whose key pays for a request. In [v5.0.5](docs/releases/5.0.5.md), members can connect one Groq key in their browser for chat and reviews. The phone and cloud backup can use it without adding personal credentials to either database. Speech transcription stays on the shared configuration.
 
 [Back to arguLab](README.md) · [All changes](CHANGELOG.md) · [Version record](VERSIONING.md)

@@ -1,4 +1,4 @@
-![arguLab v5.0.4, nine practice rooms and fifteen review dimensions.](docs/assets/cover.svg)
+![arguLab v5.0.5, nine practice rooms and fifteen review dimensions.](docs/assets/cover.svg)
 
 <p align="center">
   <a href="https://argulab.netlify.app"><strong>Open arguLab ↗</strong></a> &nbsp; · &nbsp;
@@ -9,7 +9,7 @@
 
 # arguLab
 
-**Release: v5.0.4** · [Release notes](docs/releases/5.0.4.md) · [AI models and why we use them](docs/AI_MODELS.md) · [AI tasks and limits](docs/ai/README.md) · [Achievements and XP](docs/ACHIEVEMENTS.md)
+**Release: v5.0.5** · [Release notes](docs/releases/5.0.5.md) · [AI models and why we use them](docs/AI_MODELS.md) · [AI tasks and limits](docs/ai/README.md) · [Achievements and XP](docs/ACHIEVEMENTS.md)
 
 Practice a difficult conversation before you have to have it. Defend a position, face a follow-up question or explain a decision to a simulated audience. Review which claims needed evidence, then try the same scenario again.
 
@@ -17,9 +17,11 @@ Practice a difficult conversation before you have to have it. Defend a position,
 
 **Try one topic three ways.** Should a city make public transport free? Defend the idea in Debate Arena, negotiate a budget with a stakeholder, then explain the final decision at a town hall. [Explore all nine practice modes →](FEATURES.md)
 
-**Practice and review** · GPT-OSS 20B handles the conversation and creates exercises. GPT-OSS 120B reviews your answers and scores all 15 dimensions. Both run on Groq. Transcription still uses Whisper, and you can keep practising without supplying a key. [See which model handles each task](docs/ai/README.md).
+**Practice and review** · GPT-OSS 20B handles conversations and creates exercises. GPT-OSS 120B reviews answers and scores all 15 dimensions. Both run on Groq. Whisper handles transcription. [See the model guide](docs/ai/README.md).
 
-**Which version am I using?** [v5.0.4](docs/releases/5.0.4.md) adds Google sign-in. The button appears once the matching web build and Google configuration are live. Check the dashboard footer for your web build and [service status](https://argulab.netlify.app/api/health) for the gateway version and serving mode.
+**Personal Groq keys** · In the v5.0.5 web build, select your profile photo → **API keys** or open **Settings → Manage API keys**. One optional key covers chat, exercises and scoring on both the phone and cloud backup. You can keep shared access. [Follow the setup steps](FEATURES.md#using-your-own-groq-key).
+
+**Which version am I using?** Check the dashboard footer for your web build and [service status](https://argulab.netlify.app/api/health) for the gateway version and serving mode. At the [v5.0.5 release check](docs/releases/5.0.5.md), the phone and gateway reported v5.0.5 with automatic backup. Netlify’s credit limit kept the dashboard on v5.0.2. The new menu appears after the web update. Google sign-in also requires a configured Google client.
 
 ## Pick up your last conversation
 
@@ -49,6 +51,7 @@ During one controlled tunnel interruption, arguLab confirmed backup in **about 2
 | [v5.0.2 · Open signup](docs/releases/5.0.2.md) | Adults can create an email account without an invitation code. |
 | [v5.0.3 · Web releases](docs/releases/5.0.3.md) | Netlify can build the website from the application’s production branch. The phone and gateway update separately. |
 | [v5.0.4 · Google sign-in](docs/releases/5.0.4.md) | Create an account with Google or connect it to an existing profile. |
+| [v5.0.5 · Personal Groq keys](docs/releases/5.0.5.md) | Connect a key for text practice, check it, replace it or remove it in this browser. |
 
 **Returning after the move?** The app formerly called **Studio** now uses [argulab.netlify.app](https://argulab.netlify.app). Sign in again if needed. Your saved phone account history stays on the phone. Drafts kept only in the browser belong to their original site. The move does not import accounts from the retired service.
 

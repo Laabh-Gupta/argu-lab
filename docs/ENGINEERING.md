@@ -2,7 +2,7 @@
 
 # How arguLab runs a practice session
 
-**Release: v5.0.4**
+**Release: v5.0.5**
 
 The browser collects an answer, Groq generates a response and the phone saves completed turns. When the phone disconnects, a Cloudflare Worker can keep the practice going.
 
@@ -56,7 +56,7 @@ A separate MindForge prototype explored carrying summaries, skill trends and ear
 | Explicit **Transcribe** action | `whisper-large-v3-turbo` returns editable text |
 | **Listen** | Browser speech synthesis |
 
-After checking an account’s practice token, each server binds the verified member to a credential lookup. The app currently provides the key. A request cannot supply a provider key or choose its own model. Personal key entry and storage remain future work.
+After checking an account’s practice token, each server binds the verified member to a credential lookup. Optional personal credentials are bound to the signed-in account and browser. Chat and reviews use a separate short-lived token when a key is connected. A rejected key never triggers a retry with the shared key. The server still chooses each model and handles transcription separately.
 
 The [AI guide](ai/README.md) covers role simulation, resource limits and retry behavior. The [practice guide](../FEATURES.md) gives examples across all nine rooms.
 
@@ -74,6 +74,7 @@ The [AI guide](ai/README.md) covers role simulation, resource limits and retry b
 | [v5.0.2](releases/5.0.2.md) | 106 application tests, 17 phone, gateway and recovery tests and 47 Chromium workflows. The team checked open signup and sign-in with a temporary account. |
 | [v5.0.3](releases/5.0.3.md) | 106 application tests, 47 Chromium workflows, 17 phone and gateway tests and four release checks. Desktop and mobile checks distinguished the staged v5.0.3 site from the live v5.0.2 dashboard. |
 | [v5.0.4](releases/5.0.4.md) | Simulated Google registration, sign-in and linking, consent checks, cancellation and standby login continuity. |
+| [v5.0.5](releases/5.0.5.md) | 117 application tests, 25 phone and gateway tests, 53 Chromium tests and 5 release checks. Includes key validation, account isolation, replacement across tabs, removal, sign-out and recovery with or without shared backup AI. |
 
 The counts belong to different runs. They document functional checks and say nothing about maximum user capacity. A full Android restart remains a separate test.
 

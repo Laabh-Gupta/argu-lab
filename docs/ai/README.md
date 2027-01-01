@@ -1,8 +1,8 @@
-[arguLab](../../README.md) / **AI task guide** · [Phone + cloud](../STUDIO.md) · [v5.0.4 notes](../releases/5.0.4.md)
+[arguLab](../../README.md) / **AI task guide** · [Phone + cloud](../STUDIO.md) · [v5.0.5 notes](../releases/5.0.5.md)
 
 # Which AI handles each task?
 
-**Release: v5.0.4**
+**Release: v5.0.5**
 
 **GPT-OSS 20B** handles conversations and generates exercises. **GPT-OSS 120B** reviews performance, scores the learner and explains exchanges. Groq hosts both models and Whisper. The browser handles read-aloud.
 
@@ -34,11 +34,13 @@ flowchart TD
 | Explicit transcription | `whisper-large-v3-turbo` | An editable draft. Check names and numbers before sending it. |
 | Read-aloud | Browser speech synthesis | An available device or browser voice reads the reply. |
 
-The task determines the model. For example, both the Observer exercise and its review require validated JSON, but only the review assesses the learner. Model selection and credential lookup happen independently on the server. arguLab supplies the key. Learners do not need a Groq account.
+The task determines the model. For example, both the Observer exercise and its review require validated JSON, but only the review assesses the learner. Model selection and credential lookup happen independently on the server. By default arguLab supplies a shared key. You can use your own Groq account for text practice.
 
 ## How the phone and backup choose a credential
 
-Both servers run the same task selection code. After checking your practice token, the active server can resolve a credential for the verified account. Today it uses an app-managed Groq key. The browser cannot select a model or pass a provider credential. A failed credential lookup ends that request.
+Connect a key in **Account menu → API keys** or **Settings → Manage API keys**. The [setup guide](../../FEATURES.md#using-your-own-groq-key) explains where to create it. The check looks for both available models in [Groq’s model list](https://console.groq.com/docs/models). It does not generate a test conversation. Model permissions and available quota can still change.
+
+With a personal key, the signed-in browser keeps an encrypted cookie for up to 30 days. Only text practice uses your Groq quota. Sign-out clears the cookie here. If Groq rejects a key or reports a limit, you can wait, replace the key, or remove it to resume shared access. The app never retries a rejected personal request under shared access.
 
 ![A signed account request passes through Netlify. A separate AI request uses a practice token to reach the Cloudflare Worker, the phone API and Groq.](../assets/request-paths.svg)
 
@@ -46,7 +48,7 @@ Sign in to [arguLab](../STUDIO.md) and confirm age and terms to obtain a practic
 
 ### When the phone drops out
 
-The **backup server** can run the same conversation, review and transcription code through the Worker. Both servers use Groq. Keys belonging to the same Groq organization share its provider quota. Each server tracks its own application limits. If backup AI is disabled, existing members can still sign in and review their latest saved session. A banner explains when AI is paused.
+The **backup server** supports the same key management and text models as the phone. The browser requests fresh practice access when servers change. If shared AI is unavailable, a connected personal key can still run chat and reviews. Voice transcription depends on the app’s speech service. Each server enforces its own application limits. Keys in one Groq organization share [provider quotas](https://console.groq.com/docs/rate-limits).
 
 If a request breaks after the phone may already have sent it to Groq, the gateway does not automatically submit it again on backup. Check your last completed turn before trying again. Recovery synchronizes saved work without generating another answer. [Follow the recovery sequence](../STUDIO.md).
 
@@ -67,7 +69,7 @@ These are application limits. Shorter rate limits, simultaneous requests and Gro
 | Extempore topic | 1,024 tokens | 30 seconds |
 | Transcription | 12,000 returned characters | 60 seconds at the provider |
 
-A malformed or incomplete structured result can trigger one fresh generation within the original deadline. Configuration errors, authentication failures and content refusals do not trigger that second generation. The provider client may also retry a transient error, so one app request can involve several provider calls.
+A malformed or incomplete structured result can trigger one fresh generation within the original deadline. Configuration errors, authentication failures and content refusals do not trigger that second generation. With a personal key the app disables automatic transport retries. A structured retry can still make a second model call using that key. Shared access can also retry a transient transport error.
 
 ## What stays outside the model
 

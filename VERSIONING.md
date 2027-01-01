@@ -2,9 +2,9 @@
 
 # Reading arguLab versions
 
-**Release: v5.0.4**
+**Release: v5.0.5**
 
-![Selected milestones from the MindForge prototype to Paper.](docs/assets/release-map.svg)
+![Selected milestones from the MindForge prototype to personal Groq keys.](docs/assets/release-map.svg)
 
 **v3** records the original hosted app. **v4** introduced the phone and cloud architecture under the name Studio. **v5** added the Paper dashboard and separate practice and review models. The phone app now uses the name arguLab and the original web address.
 
@@ -23,14 +23,15 @@
 | [v5.0.2](docs/releases/5.0.2.md) | 1 January 2027 | Adults can register by email without an invitation code. |
 | [v5.0.3](docs/releases/5.0.3.md) | 1 January 2027 | Netlify follows the private application’s `main` branch for web builds. |
 | [v5.0.4](docs/releases/5.0.4.md) | 1 January 2027 | Google sign-in and signup, explicit linking to an existing profile, and email fallback during phone outages. |
+| [v5.0.5](docs/releases/5.0.5.md) | 1 January 2027 | Optional personal Groq keys for chat, reviews and scoring on both servers. Setup, replacement and removal are available through the account menu and Settings in the v5.0.5 web build. |
 
-The first two milestones were reconstructed from the named source commits. Their tags were added on 26 September 2026. The v2.0.1 commit already carried its version number and v3.0.1 already had a release tag. There is no v3.0.0 tag. Public documentation tags start at v3.0.2. The December dates identify recorded pilot checks. The v5.0.3 and v5.0.4 milestones use the UTC release date. GitHub shows the actual publication time for each tag and release.
+The first two milestones were reconstructed from the named source commits. Their tags were added on 26 September 2026. The v2.0.1 commit already carried its version number and v3.0.1 already had a release tag. There is no v3.0.0 tag. Public documentation tags start at v3.0.2. The December dates identify recorded pilot checks. Milestones from v5.0.3 onward use the UTC release date. GitHub shows the actual publication time for each tag and release.
 
 The private source has a v5.0.2 tag. The public guide went from v5.0.1 to v5.0.3 and includes the [v5.0.2 registration notes](docs/releases/5.0.2.md) in that update.
 
 ## Which version am I looking at?
 
-- **Documentation.** The root `VERSION` stores `5.0.4`. Its release tag follows the format `v5.0.4`. A tag in the public guide identifies the guides and artwork at that milestone.
+- **Documentation.** The root [VERSION](VERSION) file gives the current release number. Add a `v` prefix to find its Git tag. A tag in the public guide identifies the guides and artwork at that milestone.
 - **Private source.** The release tag records the phone API, Cloudflare Worker, web app, shared types and tests together. The four package versions and generated app version match the source `VERSION`.
 - **Running service.** Check the [dashboard footer](https://argulab.netlify.app/dashboard) for the last web build published by Netlify and [service status](https://argulab.netlify.app/api/health) for the gateway version and serving mode. A successful health check can come from the backup. It does not prove that the phone or an AI provider is available.
 

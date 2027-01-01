@@ -1,8 +1,8 @@
-[arguLab](README.md) / **Practice guide** · [Phone + cloud](docs/STUDIO.md) · [v5.0.4 notes](docs/releases/5.0.4.md)
+[arguLab](README.md) / **Practice guide** · [Phone + cloud](docs/STUDIO.md) · [v5.0.5 notes](docs/releases/5.0.5.md)
 
 # Choose a conversation to practice
 
-**Release: v5.0.4**
+**Release: v5.0.5**
 
 Pick a room by the skill you want to repeat. Try the same topic in two rooms to see how your approach changes when you have to defend a proposal, negotiate its cost or explain it to an audience.
 
@@ -49,6 +49,21 @@ The examples suggest practice goals. Rooms with generated prompts supply their o
 
 Scores describe submitted text. They cannot assess pronunciation or predict an exam or hiring decision. Check factual claims independently, including any evidence the AI suggests.
 
+## Using your own Groq key
+
+Once your dashboard shows **v5.0.5** or later, sign in and select **Set up my key** on Overview. Choose **Not now** to keep using shared access. You can return through **Account menu → API keys** or **Settings → Manage API keys**.
+
+1. Open [Groq Console](https://console.groq.com/keys) and sign in.
+2. Choose **Create API Key** and name the key for arguLab.
+3. Copy it before closing the Groq dialog. Keep the full value private.
+4. Back in arguLab, select **Add Groq key**, paste it into the masked box and choose **Check and use this key**.
+
+**See the v5.0.5 screens** · [Profile menu](docs/assets/groq-menu.png) · [Four setup steps](docs/assets/groq-page.png) · [Mobile key dialog](docs/assets/groq-mobile-dialog.png)
+
+**Connected** shows the last four characters. One key covers chat, exercises, scoring and reviews on the phone server and cloud backup. Whisper transcription stays on shared access. Your Groq plan and arguLab's practice limits still apply.
+
+**Replace key** checks a new key before changing the saved one. **Remove key** clears it from this browser. To revoke a key everywhere, delete it in Groq Console. [How key storage works](docs/PRIVACY_AND_ACCESSIBILITY.md).
+
 ## Where to sign in
 
 [Sign in to arguLab](https://argulab.netlify.app) with the email account you use for the phone app. To [create an account](https://argulab.netlify.app/signup), enter a display name, email address and password, confirm you’re 18 or older and accept the [Terms](https://argulab.netlify.app/terms). You can sign up without a code while the phone is online. Only signed-in adults can use AI practice.
@@ -61,7 +76,7 @@ The banner tells you whether arguLab can save your next turn. During an outage, 
 
 | What you see | What you can do |
 | --- | --- |
-| **Using the backup server** | Open your latest saved session. With AI available, continue or start another practice. If the banner says AI is paused, keep your draft and review saved work. |
+| **Using the backup server** | Open your latest saved session. With AI available, continue or start another practice. When shared access pauses, use a personal key for text practice or keep a draft for later. |
 | **Syncing to the phone** | Continue practicing while arguLab checks each save. Older history may still be missing. |
 | **Phone server restored** | Check your full history. Sign in again if you used a temporary login. |
 | **Backup delayed** | Keep working on the phone server. arguLab will retry the backup. |
