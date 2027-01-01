@@ -1,14 +1,14 @@
-[ArguLab](../README.md) / Studio · [Engineering](ENGINEERING.md) · [Release notes](releases/4.0.1.md)
+[arguLab](../README.md) / Phone + cloud · [Engineering](ENGINEERING.md) · [Release notes](releases/5.0.1.md)
 
 # A practice server in a Galaxy A51
 
-**Release: v4.0.1**
+**Release: v5.0.1**
 
-![ArguLab Studio runs on a Samsung Galaxy A51 with Android 13, eight ARM64 cores and 8 GB of shared memory.](assets/studio.svg)
+![arguLab runs on a Samsung Galaxy A51 with Android 13, eight ARM64 cores and 8 GB of shared memory.](assets/studio.svg)
 
-[Open Studio ↗](https://argulab-studio.netlify.app) · [Service status](https://argulab-studio.netlify.app/api/health) · [Practice without an invitation](https://argulab.netlify.app)
+[Open arguLab ↗](https://argulab.netlify.app) · [Service status](https://argulab.netlify.app/api/health) · [AI task guide](ai/README.md)
 
-**Studio is an invitation-only pilot.** The phone runs Node.js, Fastify and PostgreSQL inside Termux. You can practice from a laptop or another phone. The development laptop can be switched off. Groq runs the AI models.
+**Access is by invitation.** The Galaxy A51 runs Node.js, Fastify and PostgreSQL inside Termux. You can practice from a laptop or another phone. The development laptop can be switched off. Groq runs GPT-OSS 20B for practice and 120B for reviews, whether the phone or the backup serves the request.
 
 ## Follow one turn
 
@@ -18,7 +18,7 @@ Imagine you are debating free public transport. You submit a claim, get a questi
 
 1. **Sign in.** Netlify serves the React interface and signs requests for accounts and history. A Cloudflare Worker checks the request and forwards it through a private connection to the phone.
 2. **Get a reply.** The browser sends a short-lived practice token directly to the Worker. Fastify checks permissions and quotas before calling Groq. The reply streams back without sending account cookies along this route.
-3. **Save the turn.** The phone checks session ownership and writes the conversation to PostgreSQL over a local socket. Studio refreshes an encrypted copy of the latest saved session.
+3. **Save the turn.** The phone checks session ownership and writes the conversation to PostgreSQL over a local socket. arguLab refreshes an encrypted copy of the latest saved session.
 
 The phone opens the tunnel outbound. The database and management services have no public routes. The phone still depends on power, Wi-Fi and Android keeping its services running.
 
@@ -28,13 +28,13 @@ The phone opens the tunnel outbound. The database and management services have n
 
 On a normal day, the phone keeps the entire history. A Cloudflare Durable Object uses SQLite to hold encrypted records for the latest saved conversation per member and enough account information to support temporary access. This small copy limits how much history is available during an interruption.
 
-| What Studio reports | What you can do |
+| What arguLab reports | What you can do |
 | --- | --- |
 | `phone` | Use full account history, practice and account controls. |
 | `backup` | Resume the latest saved session or start another one. Previously cached sessions may still be visible on this device. |
 | `limited` | Sign in and read saved work. AI is unavailable on this backup. Keep your draft for later. |
 | `recovering` | Keep working. The backup still accepts saves while the phone confirms them. |
-| `degraded` | The phone is serving requests. Studio needs to refresh its backup copy. |
+| `degraded` | The phone is serving requests. arguLab needs to refresh its backup copy. |
 | No response or HTTP 503 | Keep the tab and its site data. A local draft or unconfirmed turn may be the only copy. |
 
 **Signing in during an outage.** Existing email members can sign in on another device for up to an hour. This temporary login also ends when the phone takes over again. Sign in again to see your full account. New registrations, profile edits, full exports, history clearing, account deletion and community features wait for the phone.
@@ -48,9 +48,9 @@ On a normal day, the phone keeps the entire history. A Cloudflare Durable Object
 On 28 December 2026, the team paused the outgoing tunnel while leaving the Galaxy A51 powered on. An invited test account began with two conversations.
 
 <p align="center">
-  <img src="assets/backup-login.png" width="294" alt="Studio mobile sign-in during the drill. The amber banner says the backup is serving the latest conversation." />
+  <img src="assets/backup-login.png" width="294" alt="The previous mobile sign-in during the drill. The amber banner says the backup is serving the latest conversation." />
   &nbsp; &nbsp;
-  <img src="assets/recovery-login.png" width="294" alt="Studio mobile sign-in after reconnection. A blue banner says saves are being checked on the phone." />
+  <img src="assets/recovery-login.png" width="294" alt="The previous mobile sign-in after reconnection. A blue banner says saves are being checked on the phone." />
 </p>
 
 | Observation | Result in this run |
@@ -68,6 +68,6 @@ These timings describe one connection failure. Recovery after a full Android reb
 - The interface and gateway must remain available. Both AI paths use the same provider and may reach the same quota.
 - The standby cannot reconstruct the phone's full history after permanent storage loss. Use account export while the phone is available for a separate copy.
 
-A green HTTP status can come from either server. Check `mode` in the [public response](https://argulab-studio.netlify.app/api/health). The `backupAI` flag describes configuration and cannot tell you how much quota remains.
+A green HTTP status can come from either server. Check `mode` in the [public response](https://argulab.netlify.app/api/health). The `backupAI` flag describes configuration and cannot tell you how much quota remains.
 
 [Practice guide](../FEATURES.md) · [AI tasks and limits](ai/README.md) · [Data and accessibility](PRIVACY_AND_ACCESSIBILITY.md) · [How the architecture evolved](../PROJECT_HISTORY.md)

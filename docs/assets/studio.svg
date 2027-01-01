@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" width="1280" height="480" role="img" aria-labelledby="title desc">
-  <title id="title">ArguLab Studio · Android phone server</title>
-  <desc id="desc">A Samsung Galaxy A51 running Fastify, PostgreSQL and a private tunnel through Termux. Diagram of the pilot hardware, not live telemetry.</desc>
+  <title id="title">arguLab · Android phone server</title>
+  <desc id="desc">A Samsung Galaxy A51 running Fastify, PostgreSQL and a private tunnel through Termux. The illustration shows the phone’s hardware and services.</desc>
   <defs>
     <radialGradient id="base" cx="78%" cy="47%" r="72%"><stop stop-color="#342c62"/><stop offset=".53" stop-color="#161b36"/><stop offset="1" stop-color="#0d1223"/></radialGradient>
     <linearGradient id="edge" x1=".22" y1="0" x2=".7" y2="1"><stop stop-color="#c9cced"/><stop offset=".17" stop-color="#5e6099"/><stop offset=".55" stop-color="#9296c4"/><stop offset=".86" stop-color="#383f63"/><stop offset="1" stop-color="#a9b3d9"/></linearGradient>
@@ -28,7 +28,7 @@
       <path d="M13 20h6m6 0h2m6 0h6" stroke="#231e45" stroke-width="5" stroke-linecap="round"/>
       <text x="76" y="29" font-size="19" letter-spacing="3.8" font-weight="700" fill="#c8c3f3">ANDROID  /  SELF-HOSTING</text>
     </g>
-    <text x="58" y="217" font-size="85" font-weight="700" letter-spacing="-4" fill="#fbfaff">ArguLab <tspan fill="#b9a8ff">Studio</tspan></text>
+    <text x="58" y="217" font-size="85" font-weight="700" letter-spacing="-4" fill="#fbfaff">argu<tspan fill="#b9a8ff">Lab</tspan></text>
     <text x="64" y="277" font-size="32" fill="#d9dfef">A Galaxy A51 runs the API and database.</text>
     <path d="M64 330H641" stroke="#3e4864"/>
     <g font-size="28" font-weight="700" fill="#f6f7ff">

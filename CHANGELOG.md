@@ -1,19 +1,29 @@
-[ArguLab](README.md) / [Project story](PROJECT_HISTORY.md) / [Version record](VERSIONING.md)
+[arguLab](README.md) / [Project story](PROJECT_HISTORY.md) / [Version record](VERSIONING.md)
 
-# ArguLab changelog
+# arguLab changelog
 
-**Release: v5.0.0**
+**Release: v5.0.1**
 
 ![Selected ArguLab milestones from August 2026 to January 2027.](docs/assets/release-map.svg)
 
-The v4 entries describe Studio, a separate invitation-only pilot. The hosted app continues from v3.0.3 to v5.0.0 with its own accounts and release cycle. Payments remain unassigned to a release.
+[arguLab](https://argulab.netlify.app) runs on the phone and cloud architecture introduced as Studio in v4. Older entries describe systems and names in use at the time.
+
+## [5.0.1] — 2027-01-01
+
+- Moved live practice, extempore topics and Observer Mode exercises to Groq’s GPT-OSS 20B by default.
+- Kept the 15-dimension review, Observer analysis, group discussion verdict and Thinking View on GPT-OSS 120B. Saved scores and weighting rules stay the same.
+- Shared model selection across the Galaxy A51 and Cloudflare backup. Each verified member’s request resolves its own credential. The app supplies the key. Personal key entry and storage remain future work.
+- Preserved Whisper transcription, browser read-aloud, practice limits and automatic recovery.
+- Recorded the move to one invite-only app at [argulab.netlify.app](https://argulab.netlify.app). The original Render and Neon deployment has retired.
+
+[Release notes](docs/releases/5.0.1.md) · [AI task guide](docs/ai/README.md)
 
 ## [5.0.0] — 2027-01-01
 
-- Made Paper the default for the hosted app. The theme button shows the current palette and keeps existing device preferences.
+- Made Paper the default and added the same dashboard to the phone app. The theme control keeps each device’s preferences.
 - Moved Overview, Rooms, History and Progress into the top bar. The serif topic and Resume action lead the dashboard.
 - Added topic search, room and status filters, a labelled activity line and a daily goal editor. A chart point opens the sessions counted for that period.
-- Kept the existing data model, scoring rules and practice rooms. Studio remains a separate v4.0.1 pilot.
+- Kept the existing data model, scoring rules and practice rooms. The phone app retained its own accounts and backup service.
 
 [Release notes and screenshots](docs/releases/5.0.0.md)
 

@@ -1,14 +1,14 @@
-[ArguLab](README.md) / **Practice guide** · [Studio](docs/STUDIO.md) · [v5.0.0 notes](docs/releases/5.0.0.md)
+[arguLab](README.md) / **Practice guide** · [Phone + cloud](docs/STUDIO.md) · [v5.0.1 notes](docs/releases/5.0.1.md)
 
 # Choose a conversation to practice
 
-**Release: v5.0.0**
+**Release: v5.0.1**
 
 Pick a room by the skill you want to repeat. Try the same topic in two rooms to see how your approach changes when you have to defend a proposal, negotiate its cost or explain it to an audience.
 
 ![Nine practice rooms grouped into Make your case, Find your voice and Read the room.](docs/assets/practice-atlas.svg)
 
-## Using the hosted dashboard
+## Using the dashboard
 
 - **Overview** shows your latest unfinished session. Choose **Resume** to return to that room. On a first visit you can pick a starter topic.
 - **Rooms** opens the full directory. Use the search button, **Ctrl K** or **⌘ K** to find a page, a room or a saved topic.
@@ -51,23 +51,23 @@ Scores describe submitted text. They cannot assess pronunciation or predict an e
 
 ## Where to sign in
 
-The [original app](https://argulab.netlify.app/train) supports browser-only guest history. Guest sessions stay in that browser and do not automatically move to an account. The demo collection uses 18 fictional sessions across the nine rooms.
+[Sign in to arguLab](https://argulab.netlify.app) with the email account you use for the phone app. New members need an invitation. Only signed-in adults can use AI practice.
 
-[ArguLab Studio](https://argulab-studio.netlify.app) is a separate invite-only pilot for adults. Studio members sign in to use AI. A Galaxy A51 runs the API and stores account history in PostgreSQL. Signing in on a second device retrieves saved work from the same Studio account.
+A Galaxy A51 runs the API and stores account history in PostgreSQL. Signing in on a second device retrieves saved work from the same account. Drafts saved only in one browser can stay on that device. An account from the retired service is separate.
 
 ### If the phone goes offline
 
-The banner tells you whether Studio can save your next turn. During an outage, new accounts, profile changes, full exports, history clearing, account deletion and community features wait for the phone.
+The banner tells you whether arguLab can save your next turn. During an outage, new accounts, profile changes, full exports, history clearing, account deletion and community features wait for the phone.
 
 | What you see | What you can do |
 | --- | --- |
 | **Using the backup server** | Open your latest saved session. With AI available, continue or start another practice. If the banner says AI is paused, keep your draft and review saved work. |
-| **Syncing to the phone** | Continue practicing while Studio checks each save. Older history may still be missing. |
+| **Syncing to the phone** | Continue practicing while arguLab checks each save. Older history may still be missing. |
 | **Phone server restored** | Check your full history. Sign in again if you used a temporary login. |
-| **Backup delayed** | Keep working on the phone server. Studio will retry the backup. |
-| **Studio is unreachable** | Keep this tab open and preserve its site data. A local draft may be your only copy. |
+| **Backup delayed** | Keep working on the phone server. arguLab will retry the backup. |
+| **arguLab is unreachable** | Keep this tab open and preserve its site data. A local draft may be your only copy. |
 
-An existing email account can sign in on another device for up to one hour during an outage. That temporary login ends when Studio switches back, even if the hour has not elapsed. [See how Studio recovers saved work](docs/STUDIO.md).
+An existing email account can sign in on another device for up to one hour during an outage. That temporary login ends when arguLab switches back, even if the hour has not elapsed. [See how arguLab recovers saved work](docs/STUDIO.md).
 
 ## Save a copy and choose what others see
 
@@ -78,6 +78,6 @@ An existing email account can sign in on another device for up to one hour durin
 | Share progress | Opt into the leaderboard with a display name and totals. Your email and transcripts stay out of the listing. |
 | Remove data | Open **Settings → Your data** to clear history or delete an account. Keep any exports you need first. |
 
-The hosted dashboard starts in Paper. The top bar names the active theme and cycles through Paper, Light and Dark. Choose System in Settings to match your device. Larger text, keyboard navigation, visible focus and reduced motion are available. **Listen** uses a browser or operating-system voice. You can type every answer without enabling a microphone.
+The dashboard starts in Paper. The top bar names the active theme and cycles through Paper, Light and Dark. Choose System in Settings to match your device. Larger text, keyboard navigation, visible focus and reduced motion are available. **Listen** uses a browser or operating-system voice. You can type every answer without enabling a microphone.
 
 [Data and accessibility](docs/PRIVACY_AND_ACCESSIBILITY.md) · [AI tasks and limits](docs/ai/README.md) · [Engineering](docs/ENGINEERING.md) · [Project history](PROJECT_HISTORY.md)

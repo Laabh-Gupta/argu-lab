@@ -1,10 +1,10 @@
-[ArguLab](README.md) / **The project story**
+[arguLab](README.md) / [Changelog](CHANGELOG.md) / [Version record](VERSIONING.md)
 
 # From one debate to a practice platform.
 
-**Release: v5.0.0**
+**Release: v5.0.1**
 
-![Milestones from the first MindForge debate through the Studio pilot and hosted Paper dashboard.](docs/assets/release-map.svg)
+![The first MindForge debate, the Studio pilot, automatic recovery and the Paper dashboard.](docs/assets/release-map.svg)
 
 The first prototype scored a debate transcript. By September, users could return to a saved session from another browser. In December the team asked a different question. Could a spare Android phone serve those same conversations and recover them after a network interruption?
 
@@ -27,6 +27,7 @@ The early references below identify private source commits. The [version record]
 | [v4.0.0 · Studio](docs/releases/4.0.0.md) | 26 December 2026 | A Galaxy A51 hosts the API and PostgreSQL. |
 | [v4.0.1 · Recovery](docs/releases/4.0.1.md) | 28 December 2026 | A Cloudflare standby accepts saves and verifies recovery. |
 | [v5.0.0 · Paper](docs/releases/5.0.0.md) | 1 January 2027 | Returning learners see the conversation before their totals. |
+| [v5.0.1 · AI roles](docs/releases/5.0.1.md) | 1 January 2027 | Separate models for practice and feedback. |
 
 </details>
 
@@ -146,12 +147,16 @@ The standby began with a small copy of each member’s latest session. During an
 
 ## 12. v5.0.0 · Start with the conversation
 
-The hosted dashboard now opens with the unfinished topic and a way back into that room. A top bar separates starting a new session from finding an old one. Learners can open a day or week on the activity line to inspect the sessions that counted. The Paper theme is the default, with Light, Dark and System available.
+Paper put the unfinished topic and a way back into that room at the top of the dashboard. A top bar separated starting a new session from finding an old one. Learners could open a day or week on the activity line to inspect the sessions that counted. The phone app received the same dashboard.
 
 [See the dashboard and release notes](docs/releases/5.0.0.md)
 
-## What stayed separate
+## 13. v5.0.1 · Two tasks, two models
 
-The original app and Studio use separate accounts and databases. The public guide records both architectures. Application source and deployment settings remain private. Paid subscriptions and vocal delivery grading remain outside these milestones.
+In Observer Mode a learner reads a simulated discussion, then answers questions about the participants. Groq’s GPT-OSS 20B generates the discussion and GPT-OSS 120B assesses the learner’s analysis. The same division applies to live conversation and final review. Both the phone and the backup select the model by task. [Read the release notes](docs/releases/5.0.1.md).
 
-[Back to ArguLab](README.md) · [All changes](CHANGELOG.md) · [Version record](VERSIONING.md)
+## One app at the original address
+
+The phone and cloud project formerly called Studio became [arguLab](https://argulab.netlify.app). Its Galaxy A51 keeps the full account history and Cloudflare handles temporary outages. The Render and Neon deployment was retired. The domain change did not merge the two databases. Application source and operational settings stay private.
+
+[Back to arguLab](README.md) · [All changes](CHANGELOG.md) · [Version record](VERSIONING.md)

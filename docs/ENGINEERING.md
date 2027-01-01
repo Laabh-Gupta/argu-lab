@@ -1,33 +1,33 @@
-[ArguLab](../README.md) / Engineering · [Studio guide](STUDIO.md) · [Test evidence](releases/5.0.0.md)
+[arguLab](../README.md) / Engineering · [Phone guide](STUDIO.md) · [Test evidence](releases/5.0.1.md)
 
-# How ArguLab runs a practice session
+# How arguLab runs a practice session
 
-**Release: v5.0.0**
+**Release: v5.0.1**
 
-A session has three jobs. The browser collects the user's response, an AI provider generates feedback, and the application saves enough state to resume the conversation. Studio changes where those jobs run.
+The browser collects an answer, Groq generates a response and the phone saves completed turns. When the phone disconnects, a Cloudflare Worker can keep the practice going.
 
-## The hosted dashboard
+## The dashboard
 
 The v5.0.0 browser interface uses the existing history and review records. A local calendar day determines which completed sessions appear on the line and in the matching history view. The interface can display cached practice while the account history refreshes. It distinguishes an empty account from a failed lookup.
 
-## From hosted services to phone hosting
+## The phone and cloud request paths
 
-![Studio routes signed account requests and token-authorized model requests through a Cloudflare Worker to the Galaxy A51.](assets/request-paths.svg)
+![arguLab routes signed account requests and token-authorized model requests through a Cloudflare Worker to the Galaxy A51.](assets/request-paths.svg)
 
-| Layer | Hosted ArguLab · v5.0.0 | Studio · v4.0.1 |
-| --- | --- | --- |
-| Web app | Netlify · React 19, TypeScript, Vite, TanStack Router | Separate Netlify site for invited members |
-| API | Fastify on Render | Cloudflare Worker, private tunnel, Fastify on Android through Termux |
-| Authentication | Better Auth, guest practice or account | Invited registration and authenticated AI practice |
-| Full history | Neon PostgreSQL | PostgreSQL on the Galaxy A51 via a local socket |
-| AI | Groq text generation and transcription | Same provider, with pilot-specific quotas |
-| If the API is unavailable | Browser-local drafts and pending work | Encrypted standby for the latest session and new saves |
+| Layer | What runs there |
+| --- | --- |
+| Web app | Netlify serves the React, TypeScript and Vite app with TanStack Router. |
+| API | A Cloudflare Worker routes requests through a private tunnel to Fastify on Android. |
+| Authentication | Invited registration, account sign-in and short-lived practice tokens. |
+| Full history | PostgreSQL runs on the Galaxy A51 through a local socket. |
+| AI | The phone and backup share Groq task selection, validation and output handling. |
+| Outage | An encrypted standby retains the latest saved session and queues new changes. |
 
 The frontend, backend and shared TypeScript contracts have distinct responsibilities. The browser requests a practice token through the account route. Streaming uses that short-lived token on a separate route. Server-side handlers enforce quotas, validate inputs and check record ownership.
 
 ## One writer during recovery
 
-![Studio keeps the backup in charge of saves until the phone verifies recovery.](assets/fallback.svg)
+![arguLab keeps the backup in charge of saves until the phone verifies recovery.](assets/fallback.svg)
 
 A SQLite-backed Durable Object coordinates fallback. While the phone is healthy, its PostgreSQL database stores every session and the standby holds a reduced encrypted copy. A browser can keep its draft and retry its last unconfirmed complete turn. Neither a timer tick nor a partial model stream creates a checkpoint.
 
@@ -37,7 +37,7 @@ When the phone disconnects, the standby holds each changed session until the pho
 
 ## Personalized training engine
 
-Consider a debate review that flags an unsupported claim. The learner can replay the topic, add a specific source and compare the next review. ArguLab uses prior results for adaptive difficulty. The current topic, mode, role, transcript and response preferences also shape the conversation.
+Consider a debate review that flags an unsupported claim. The learner can replay the topic, add a specific source and compare the next review. arguLab uses prior results for adaptive difficulty. The current topic, mode, role, transcript and response preferences also shape the conversation.
 
 A separate MindForge prototype explored carrying summaries, skill trends and earlier weaknesses into future prompts. That prototype is private. The broader context workflow is a design direction. The verified behavior here covers adaptive difficulty and saved reviews. The project uses hosted models without training new model weights.
 
@@ -45,9 +45,12 @@ A separate MindForge prototype explored carrying summaries, skill trends and ear
 
 | Action | Default implementation |
 | --- | --- |
-| Conversation, structured reviews and exercises | Groq-hosted `openai/gpt-oss-120b` with streamed replies or validated structured results |
+| conversation and exercises | Groq `openai/gpt-oss-20b` streams live turns, suggests extempore topics and creates Observer exercises. |
+| reviews and coaching | Groq `openai/gpt-oss-120b` evaluates transcripts, scores written analysis and generates moderator verdicts and Thinking View explanations. |
 | Explicit **Transcribe** action | `whisper-large-v3-turbo` returns editable text |
 | **Listen** | Browser speech synthesis |
+
+After checking an account’s practice token, each server binds the verified member to a credential lookup. The app currently provides the key. A request cannot supply a provider key or choose its own model. Personal key entry and storage remain future work.
 
 The [AI guide](ai/README.md) covers role simulation, resource limits and retry behavior. The [practice guide](../FEATURES.md) gives examples across all nine rooms.
 
@@ -61,7 +64,8 @@ The [AI guide](ai/README.md) covers role simulation, resource limits and retry b
 | [v4.0.0](releases/4.0.0.md) | 90 application and 6 gateway tests, plus phone service and invited-account checks |
 | [v4.0.1](releases/4.0.1.md) | 92 application, 40 browser, 4 release and 13 gateway and recovery tests, plus a controlled tunnel interruption |
 | [v5.0.0](releases/5.0.0.md) | 92 application and 42 Chromium tests, plus restart, import, migration and query checks for the hosted app |
+| [v5.0.1](releases/5.0.1.md) | 106 application tests, 16 Worker and gateway tests, 47 Chromium workflows and 4 release checks. The simulated outage covers both model roles. |
 
 The counts belong to different runs. They document functional checks and say nothing about maximum user capacity. A full Android restart remains a separate test.
 
-[Studio architecture](STUDIO.md) · [Privacy and accessibility](PRIVACY_AND_ACCESSIBILITY.md) · [Project history](../PROJECT_HISTORY.md) · [Publication scope](../NOTICE.md)
+[Phone architecture](STUDIO.md) · [Privacy and accessibility](PRIVACY_AND_ACCESSIBILITY.md) · [Project history](../PROJECT_HISTORY.md) · [Publication scope](../NOTICE.md)

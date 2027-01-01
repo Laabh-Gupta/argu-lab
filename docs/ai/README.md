@@ -1,55 +1,62 @@
-[ArguLab](../../README.md) / **AI task guide** · [Studio](../STUDIO.md) · [v5.0.0 notes](../releases/5.0.0.md)
+[arguLab](../../README.md) / **AI task guide** · [Phone + cloud](../STUDIO.md) · [v5.0.1 notes](../releases/5.0.1.md)
 
 # Which AI handles each task?
 
-**Release: v5.0.0**
+**Release: v5.0.1**
 
-A debate opponent and an interviewer use the same default text model with different instructions. Transcription uses a separate speech model. When you select **Listen**, the browser chooses an available voice.
+**GPT-OSS 20B** handles conversations and generates exercises. **GPT-OSS 120B** reviews performance, scores the learner and explains exchanges. Groq hosts both models and Whisper. The browser handles read-aloud.
 
 ```mermaid
-flowchart LR
-    A[Recording in this tab] -->|Transcribe| B[Groq Whisper]
-    B --> C[Editable draft]
-    C -->|Send| D[Groq text model]
-    E[Typed answer] -->|Send| D
-    D --> F[Conversation]
-    D --> G[Review or exercise]
-    F -->|Listen| H[Browser voice]
+flowchart TD
+    A[Recording in this tab] -->|Transcribe| W[Whisper Large V3 Turbo]
+    W --> D[Editable draft]
+    D -->|Send| C[GPT-OSS 20B]
+    U[Typed answer] -->|Send| C
+    C --> T[Practice transcript]
+    C --> E[Extempore topic or Observer exercise]
+    T -->|Review| R[GPT-OSS 120B]
+    E -->|Learner analysis| R
+    R --> F[Scores and feedback]
+    T -->|Listen| V[Browser voice]
 ```
 
-## What the models produce
+## Which model handles each task?
 
-| Task | What comes back |
-| --- | --- |
-| Debate, interview, speaking, extempore, negotiation, cases and simulations | A streamed reply shaped by the topic, role, difficulty, transcript and language preferences. |
-| Group Discussion | Turns for a moderator and simulated participants. A separate wrap-up summarizes contributions and gives a verdict. |
-| Session review and Observer Mode analysis | A structured review with 15 scoring dimensions, strengths, weaknesses, fallacies and suggested next steps. |
-| Observer Mode exercise | A generated discussion and questions about the exchange. |
-| Thinking View | An explanation of observable argument techniques. It cannot expose a model's private reasoning. |
-| Extempore prompt | A short topic. The app takes the first line of the generated text. |
-| Transcription | An editable draft. Check names and numbers before sending it. |
+| Task | Default model | What comes back |
+| --- | --- | --- |
+| Debate, interview, speaking, extempore, negotiation, cases and simulations | `openai/gpt-oss-20b` | A streamed turn shaped by the topic, role, difficulty, language and conversation history. |
+| Live group discussion | `openai/gpt-oss-20b` | The moderator and participants speak within the same streamed reply. |
+| Extempore topic | `openai/gpt-oss-20b` | The first line of a short plain-text response. |
+| Observer Mode exercise | `openai/gpt-oss-20b` | A structured sample discussion and five analysis questions. |
+| Session review and Observer Mode assessment | `openai/gpt-oss-120b` | Scores across 15 dimensions, supporting examples, strengths, weaknesses and next steps. Observer Mode assesses written analysis. |
+| Group discussion wrap-up | `openai/gpt-oss-120b` | A moderator’s closing, feedback, verdict and summaries of each participant’s contributions. |
+| Thinking View | `openai/gpt-oss-120b` | An educational explanation of the techniques visible in one exchange. |
+| Explicit transcription | `whisper-large-v3-turbo` | An editable draft. Check names and numbers before sending it. |
+| Read-aloud | Browser speech synthesis | An available device or browser voice reads the reply. |
 
-The default model for both conversation and structured work is Groq-hosted `openai/gpt-oss-120b`. Extempore topics use the review model even though the result is plain text. Transcription defaults to `whisper-large-v3-turbo`. Deployments can override each model. Provider credentials stay on the server.
+The task determines the model. For example, both the Observer exercise and its review require validated JSON, but only the review assesses the learner. Model selection and credential lookup happen independently on the server. arguLab supplies the key in v5.0.1. Learners do not need a Groq account.
 
-## The Studio request path
+## How the phone and backup choose a credential
+
+Both servers run the same task selection code. After checking your practice token, the active server can resolve a credential for the verified account. Today it uses an app-managed Groq key. The browser cannot select a model or pass a provider credential. A failed credential lookup ends that request.
 
 ![A signed account request passes through Netlify. A separate AI request uses a practice token to reach the Cloudflare Worker, the phone API and Groq.](../assets/request-paths.svg)
 
-In [Studio](../STUDIO.md), sign in and confirm age and terms to obtain a practice token valid for up to five minutes. The browser sends the AI request directly to the Cloudflare Worker with that token. The phone checks authorization and quotas, calls Groq and streams conversation replies back. Account cookies stay on the separate signed route.
+Sign in to [arguLab](../STUDIO.md) and confirm age and terms to obtain a practice token valid for up to five minutes. The browser sends the AI request directly to the Cloudflare Worker with that token. The phone checks authorization and quotas, calls Groq and streams conversation replies back. Account cookies stay on the signed account route.
 
 ### When the phone drops out
 
-The **backup server** can run the same conversation, review and transcription code through the Worker. Both servers use Groq and share its provider quota. Each server tracks its own application limits. If backup AI is disabled, existing members can still sign in and review their latest saved session. A banner explains when AI is paused.
+The **backup server** can run the same conversation, review and transcription code through the Worker. Both servers use Groq. Keys belonging to the same Groq organization share its provider quota. Each server tracks its own application limits. If backup AI is disabled, existing members can still sign in and review their latest saved session. A banner explains when AI is paused.
 
 If a request breaks after the phone may already have sent it to Groq, the gateway does not automatically submit it again on backup. Check your last completed turn before trying again. Recovery synchronizes saved work without generating another answer. [Follow the recovery sequence](../STUDIO.md).
 
 ## Limits in practice
 
-| Activity | Studio pilot | Original app defaults |
-| --- | --- | --- |
-| Conversation, reviews and exercises combined | 20 requests per account per hour and 45 overall per hour | 60 per visitor per hour and 600 overall per hour |
-| Transcription | 8 per account per day and 15 overall per day | 10 per visitor per hour, 20 per visitor per day and 100 overall per day |
-| Read-aloud | Browser voice, no Groq call | Browser voice, no Groq call |
+| Activity | Application limits |
+| --- | --- |
+| Conversation, reviews and exercises combined | 20 requests per account per hour and 45 overall per hour |
+| Transcription | 8 per account per day, 15 overall per day and 5 overall per minute. Backup also allows up to 5 per account per hour. |
+| Read-aloud | Browser speech synthesis uses no Groq request. |
 
 These are application limits. Shorter rate limits, simultaneous requests and Groq's own quotas can also affect availability. A recording can run for two minutes. The upload limit is 4 MB. You can keep typing if speech recognition is unavailable.
 

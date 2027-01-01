@@ -1,23 +1,27 @@
-![ArguLab, a place to think out loud. Nine practice modes and fifteen review dimensions. Hosted app v5.0.0.](docs/assets/cover.svg)
+![arguLab v5.0.1, nine practice rooms and fifteen review dimensions.](docs/assets/cover.svg)
 
 <p align="center">
-  <a href="https://argulab.netlify.app/dashboard"><strong>Try ArguLab ↗</strong></a> &nbsp; · &nbsp;
-  <a href="https://argulab-studio.netlify.app">Open Studio (invite only)</a> &nbsp; · &nbsp;
+  <a href="https://argulab.netlify.app"><strong>Open arguLab ↗</strong></a> &nbsp; · &nbsp;
+  <a href="https://argulab.netlify.app/api/health">Service status</a> &nbsp; · &nbsp;
   <a href="docs/STUDIO.md">Phone architecture</a> &nbsp; · &nbsp;
   <a href="CHANGELOG.md">Release history</a>
 </p>
 
-# ArguLab
+# arguLab
 
-**Release: v5.0.0** · [Paper dashboard release notes](docs/releases/5.0.0.md)
+**Release: v5.0.1** · [Practice and review models](docs/releases/5.0.1.md) · [AI task guide](docs/ai/README.md)
 
-Practice a difficult conversation before you have to have it. Defend a position, face a follow-up question or explain a decision to a simulated audience. Then review which claims needed evidence and try the same scenario again.
+Practice a difficult conversation before you have to have it. Defend a position, face a follow-up question or explain a decision to a simulated audience. Review which claims needed evidence, then try the same scenario again.
+
+**Access is by invitation for adults.** [arguLab](https://argulab.netlify.app) runs on a Galaxy A51 with a Cloudflare backup. Existing members can use their phone app account. The former Render and Neon service has retired.
 
 **Try one topic three ways.** Should a city make public transport free? Defend the idea in Debate Arena, negotiate a budget with a stakeholder, then explain the final decision at a town hall. [Explore all nine practice modes →](FEATURES.md)
 
+**New in v5.0.1** · GPT-OSS 20B handles the conversation and creates exercises. GPT-OSS 120B reviews your answers and scores all 15 dimensions. Both run on Groq. Transcription still uses Whisper, and you can keep practising without supplying a key. [See which model handles each task](docs/ai/README.md).
+
 ## Pick up your last conversation
 
-![The hosted Paper dashboard. A debate about funding public transport sits beside a labelled activity line and a four-skill summary.](docs/assets/overview-paper.png)
+![The Paper dashboard with a debate about funding public transport beside a labelled activity line and a four-skill summary.](docs/assets/overview-paper.png)
 
 *Local build with fictional sessions. [Dark theme](docs/assets/overview-dark.png) · [Mobile view](docs/assets/overview-mobile.png)*
 
@@ -27,24 +31,25 @@ Paper opens by default. The theme control shows the current palette. Use it to c
 
 ## What happens when the server loses Wi-Fi?
 
-In **ArguLab Studio**, a Samsung Galaxy A51 runs the API and keeps the full practice history. If the connection drops, a Cloudflare backup can keep the latest conversation available. It accepts new saves until the phone has confirmed the changes.
+A Samsung Galaxy A51 runs the API and keeps the full practice history. If the connection drops, a Cloudflare backup can keep the latest conversation available. It accepts new saves until the phone has confirmed the changes.
 
-![Studio saves to the phone, switches to backup after two failed checks, then returns after two successful checks and verified recovery.](docs/assets/fallback.svg)
+![arguLab saves to the phone, switches to backup after two failed checks, then returns after two successful checks and verified recovery.](docs/assets/fallback.svg)
 
-During one controlled tunnel interruption, Studio confirmed backup in **about 2 seconds**. By **44 seconds** from the start, the phone held all four test conversations. The phone stayed powered on. [See the screenshots and what the drill measured →](docs/STUDIO.md#the-outage-drill)
+During one controlled tunnel interruption, arguLab confirmed backup in **about 2 seconds**. By **44 seconds** from the start, the phone held all four test conversations. The phone stayed powered on. [See the screenshots and what the drill measured →](docs/STUDIO.md#the-outage-drill)
 
 | Version | Where a saved practice goes |
 | --- | --- |
-| [v3.0.3 · Original app](docs/releases/3.0.3.md) | Netlify serves the interface. The Render API saves account history to Neon PostgreSQL. |
-| [v4.0.0 · Phone server](docs/releases/4.0.0.md) | Studio routes requests through Cloudflare to Fastify and PostgreSQL on the Galaxy A51. |
+| [v3.0.3 · Original app](docs/releases/3.0.3.md) | The retired service stored account history in Neon PostgreSQL through a Render API. |
+| [v4.0.0 · Phone server](docs/releases/4.0.0.md) | arguLab routes requests through Cloudflare to Fastify and PostgreSQL on the Galaxy A51. |
 | [v4.0.1 · Automatic fallback](docs/releases/4.0.1.md) | An encrypted standby keeps the latest session per member and collects changes during an outage. |
-| [v5.0.0 · Paper](docs/releases/5.0.0.md) | The hosted dashboard uses the same browser and account histories as the original app. |
+| [v5.0.0 · Paper](docs/releases/5.0.0.md) | The dashboard puts unfinished sessions first and links the activity line to saved practice. |
+| [v5.0.1 · AI roles](docs/releases/5.0.1.md) | The phone and cloud backup use the same Groq models for the same tasks. |
 
-**Which site should I use?** Start on [the original app](https://argulab.netlify.app) for guest practice or an email account. [Studio](https://argulab-studio.netlify.app) is a separate pilot for invited members. The two sites have separate accounts and histories.
+**Returning after the move?** The invite-only app formerly called **Studio** now uses [argulab.netlify.app](https://argulab.netlify.app). Sign in again if needed. Your saved phone account history stays on the phone. Drafts kept only in the browser belong to their original site. The move does not import accounts from the retired service.
 
 ## From a first attempt to a better answer
 
-![A simulated debate about public transport in Studio. The backup banner is visible while the coach asks how the proposal would be funded.](docs/assets/backup-debate.png)
+![A simulated debate about public transport in arguLab. The backup banner is visible while the coach asks how the proposal would be funded.](docs/assets/backup-debate.png)
 
 *Example from a local simulation using fictional practice data.*
 
@@ -56,8 +61,8 @@ AI practice is for adults. Feedback evaluates submitted text and can be wrong. R
 
 ## Explore the project
 
-![The project grew from MindForge debates to nine practice modes, hosted accounts, Studio on a phone and the new Paper dashboard.](docs/assets/release-map.svg)
+![From the MindForge debate prototype through phone hosting, recovery, the Paper dashboard and task-specific models.](docs/assets/release-map.svg)
 
-[Project story](PROJECT_HISTORY.md) · [Engineering](docs/ENGINEERING.md) · [Studio guide](docs/STUDIO.md) · [Versioning](VERSIONING.md) · [Publication notice](NOTICE.md)
+[Project story](PROJECT_HISTORY.md) · [Engineering](docs/ENGINEERING.md) · [Phone guide](docs/STUDIO.md) · [Versioning](VERSIONING.md) · [Publication notice](NOTICE.md)
 
-This is the public home of ArguLab’s guides, graphics and release history. The application, phone services and personalization source are private.
+This is the public home of arguLab’s guides, graphics and release history. The application, phone services and personalization source are private.
